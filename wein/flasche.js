@@ -110,6 +110,11 @@ async function showWine() {
       instagramUrl.searchParams.set('img_index', String(instagram.slide));
     }
     showLink('instagram', instagramUrl.href);
+  } else if (restaurant && (article === 'RI125-2-98' || article === 'RI125-2-95')) {
+    // The Caberlot cards offer the profile until their vintage slides are published.
+    byId('instagram').querySelector('strong').textContent = 'WINEFUNDAY auf Instagram';
+    showText('instagram-subtitle', 'Zum Profil des WINEFUNDAY Social Club');
+    showLink('instagram', 'https://www.instagram.com/winefundaysocialclub/');
   }
   if (hofladen) {
     showText('shop-price', euro.format(hofladen.price_cents / 100) + ' pro Flasche · vor Ort');
