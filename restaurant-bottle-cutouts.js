@@ -1,5 +1,10 @@
 (() => {
   // A changed source photo needs a matching, verified cutout before display.
+  const transparentPhotos = new Map(Object.entries({
+  "RI114-1-19": "/weinkeller/flaschen/RI114-1-19-5f2b6c12-f343-4647-9548-dddb2499260d.png",
+  "RI125-2-95": "/weinkeller/flaschen/RI125-2-95-188a76b5-55c1-431d-b5e0-55e3f1471544.png",
+  "RI125-2-98": "/weinkeller/flaschen/RI125-2-98-479c3823-e3e4-4dff-bba3-6669ee716bc2.png"
+}));
   const sources = new Map(Object.entries({
     "CH801-1-NV": "https://www.laurent-perrier.com/bottles/la-cuvee.png",
     "CH805-1-NV": "https://www.laurent-perrier.com/bottles/cuvee-rose.png",
@@ -19,6 +24,8 @@
     "WÖ421-1-24": ""
 }));
   window.restaurantBottleCutout = wine => {
+    const photo=transparentPhotos.get(wine.id);
+    if(photo && photo===(wine.image||'')) return photo;
     if (sources.get(wine.id) !== (wine.image || '')) return '';
     return '/hofladen/flaschen/' + encodeURIComponent(wine.id) + '.webp?v=20261113-1';
   };
