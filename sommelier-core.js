@@ -34,7 +34,11 @@ export function recommend(catalog,{kind='',budget,wish=''}){
  const refWords=ref?grapes(ref):[];
  let pool=catalog.filter(w=>w.active===true&&w._archived!==true&&euro(w.price)!==null&&euro(w.price)<=ceiling&&(!kind||category(w)===kind));
  if(dry)pool=pool.filter(w=>!/halbtrocken|lieblich|suss/.test(normalize([w.taste,w.note].join(' '))));
- const namedGrapes=['Riesling','Chardonnay','Sauvignon Blanc','Cabernet Sauvignon','Sangiovese','Merlot','Spätburgunder','Pinot Noir','Grauburgunder','Weißburgunder','Grüner Veltliner','Syrah','Shiraz','Tempranillo','Nebbiolo'].filter(g=>query.includes(normalize(g))&&!new RegExp('(?:kein\\w*|ohne|nicht)\\s+'+normalize(g)).test(query));
+ const grapeNames=['Riesling','Chardonnay','Sauvignon Blanc','Cabernet Sauvignon','Sangiovese','Merlot','Spätburgunder','Pinot Noir','Grauburgunder','Weißburgunder','Grüner Veltliner','Syrah','Shiraz','Tempranillo','Nebbiolo'];
+ const negated=g=>new RegExp('(?:kein\\w*|ohne|nicht)\\s+'+normalize(g)).test(query);
+ const excludedGrapes=grapeNames.filter(g=>negated(g));
+ if(excludedGrapes.length)pool=pool.filter(w=>!excludedGrapes.some(g=>normalize(w.grapes).includes(normalize(g))));
+ const namedGrapes=grapeNames.filter(g=>query.includes(normalize(g))&&!negated(g));
  const grapePool=namedGrapes.length?pool.filter(w=>namedGrapes.some(g=>normalize(w.grapes).includes(normalize(g)))):[];
  const grapeMissing=namedGrapes.length>0&&grapePool.length===0;
  if(grapePool.length)pool=grapePool;
