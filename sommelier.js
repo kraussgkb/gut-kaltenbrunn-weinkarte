@@ -25,7 +25,7 @@ function card(item,upgrade=false,index=0){
  else body.append(el('p','selection-label','Ihre Auswahl · '+(index+1)));
  left.append(el('span','rec-category',category(w)||w.category),el('h3','',w.name),el('p','producer',w.producer));
  const price=el('div','wine-price',money(item.price));price.append(el('small','','pro Flasche'));top.append(left,price);
- body.append(top,el('p','wine-meta',[w.year,w.size,w.region||w.country].filter(Boolean).join(' · ')),el('p','reason',item.reasons.join(' ')));
+ body.append(top,el('p','wine-meta',[w.year,w.size,w.region||w.country].filter(Boolean).join(' · ')),el('p','reason-label','Darum passt dieser Wein'),el('p','reason',item.reasons.join(' ')));
  const link=el('a','profile','Diesen Wein entdecken →');link.href='index.html?id='+encodeURIComponent(w.id)+'&from=sommelier';
  if(upgrade&&item.advantages?.[0])body.append(el('p','upgrade-advantage',item.advantages[0]));
  body.append(link);const img=picture(w);if(img)article.append(img);article.append(body);return article;
