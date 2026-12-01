@@ -32,14 +32,14 @@ export function recommend(catalog,{kind='',budget,wish=''}){
  const query=normalize(wish),tokens=words(wish),ref=reference(catalog,wish);
  const requested=axes.filter(x=>x.pattern.test(query));const dry=/\btrocken\w*\b/.test(query)&&!/(nicht|kein\w*) trocken/.test(query);
  const refWords=ref?grapes(ref):[];
- let pool=catalog.filter(w=>w.active===true&&w._archived!==true&&euro(w.price)!==null&&euro(w.price)<=ceiling&&(!kind||category(w)===kind));
+ let pool=catalog.filter(w=>w.active===true&&w._archived!==true&&euro(w.price)!==null&&euro(w.price)<=ceiling+Math.min(2000,Math.floor(ceiling*.15))&&(!kind||category(w)===kind));
  if(dry)pool=pool.filter(w=>!/halbtrocken|lieblich|suss/.test(normalize([w.taste,w.note].join(' '))));
  const grapeNames=['Riesling','Chardonnay','Sauvignon Blanc','Cabernet Sauvignon','Sangiovese','Merlot','Spätburgunder','Pinot Noir','Grauburgunder','Weißburgunder','Grüner Veltliner','Syrah','Shiraz','Tempranillo','Nebbiolo'];
  const negated=g=>new RegExp('(?:kein\\w*|ohne|nicht)\\s+'+normalize(g)).test(query);
  const excludedGrapes=grapeNames.filter(g=>negated(g));
  if(excludedGrapes.length)pool=pool.filter(w=>!excludedGrapes.some(g=>normalize(w.grapes).includes(normalize(g))));
  const namedGrapes=grapeNames.filter(g=>query.includes(normalize(g))&&!negated(g));
- const grapePool=namedGrapes.length?pool.filter(w=>namedGrapes.some(g=>normalize(w.grapes).includes(normalize(g)))):[];
+ const grapePool=namedGrapes.length?pool.filter(w=>euro(w.price)<=ceiling&&namedGrapes.some(g=>normalize(w.grapes).includes(normalize(g)))):[];
  const grapeMissing=namedGrapes.length>0&&grapePool.length===0;
  if(grapePool.length)pool=grapePool;
  const scored=pool.map(w=>{
@@ -62,6 +62,25 @@ export function recommend(catalog,{kind='',budget,wish=''}){
   return {wine:w,price:euro(w.price),score,evidence,reasons:reasons.slice(0,2)};
  });
  scored.sort((a,b)=>b.score-a.score||a.price-b.price||String(a.wine.id).localeCompare(String(b.wine.id)));
- const personalized=!!wish.trim(),matched=scored.filter(x=>x.evidence>0),rows=(personalized&&matched.length?matched:scored).slice(0,3);
- return {rows,reference:ref,ceiling,relaxed:grapeMissing||personalized&&!matched.length,total:pool.length};
+ const personalized=!!wish.trim(),within=scored.filter(x=>x.price<=ceiling),matched=within.filter(x=>x.evidence>0),rows=(personalized&&matched.length?matched:within).slice(0,3);
+ let upgrade=null;
+ if(rows.length===3){
+  const minimumFit=Math.min(...rows.map(x=>x.score));
+  const criticScore=v=>typeof v==='number'&&v>=50&&v<=100?v:typeof v==='string'&&/^\s*\d{2,3}(?:[.,]\d)?\s*(?:\/100|Punkte?|points?)?\s*$/i.test(v)?Number(v.match(/\d+(?:[.,]\d)?/)[0].replace(',','.')):null;
+  const complexity=w=>{const n=w.assessment?.['komplexität'];return typeof n==='number'&&n>=0&&n<=10?n:null;};
+  const maxComplexity=Math.max(...rows.map(x=>complexity(x.wine)??-1));
+  const criticNames={parker:'Wine Advocate',spectator:'Wine Spectator',falstaff:'Falstaff',decanter:'Decanter'};
+  const candidates=scored.filter(x=>x.price>ceiling&&x.score>=minimumFit&&(!personalized||x.evidence>0)).map(item=>{
+   const advantages=[];let gain=0;
+   for(const [field,label] of Object.entries(criticNames)){
+    const value=criticScore(item.wine[field]),base=rows.map(x=>criticScore(x.wine[field]));
+    if(value!==null&&base.every(x=>x!==null)&&value>Math.max(...base)&&value<=100){advantages.push(label+': '+value+' Punkte – höher bewertet als die drei Budgetvorschläge.');gain=Math.max(gain,value-Math.max(...base));}
+   }
+   const c=complexity(item.wine);if(c!==null&&rows.every(x=>complexity(x.wine)!==null)&&c>maxComplexity){advantages.push('Mehr Komplexität im WINEFUNDAY-Stilprofil als die drei Budgetvorschläge.');gain=Math.max(gain,c-maxComplexity);}
+   return {...item,advantages,gain,extra:item.price-ceiling};
+  }).filter(x=>x.advantages.length);
+  candidates.sort((a,b)=>b.score-a.score||b.gain-a.gain||a.extra-b.extra||String(a.wine.id).localeCompare(String(b.wine.id)));
+  upgrade=candidates[0]||null;
+ }
+ return {rows,upgrade,reference:ref,ceiling,relaxed:grapeMissing||personalized&&!matched.length,total:within.length};
 }

@@ -1,13 +1,8 @@
-# Digitaler Sommelier
-Stand 01.12.2026. Einstieg in der Entdeckeransicht und klassischen Restaurant-Weinkarte, Ziel /sommelier.html.
-- Weinart, maximales Restaurantbudget pro Flasche, optionaler Freitext zu Stil, Rebsorte, Gericht oder Lieblingswein.
-- Bis zu drei Artikel aus dem frisch gelesenen öffentlichen wines.json, nur active=true, positiver lesbarer Restaurantpreis, niemals über Budget.
-- Bestehende assessment-Stilwerte und Weintexte dienen zur Gewichtung. Lieblingsweine werden ausschließlich im vorhandenen Katalog erkannt; außerhalb des Katalogs keine erfundene Identität.
-- Konkrete Rebsorten werden bevorzugt, wenn im gewählten Budget verfügbar. Bei unklarer Beschreibung transparent Weinart-/Budgetauswahl. Ohne Treffer keine automatische Budgeterhöhung.
-- Verfügbarkeit folgt dem Aktivstatus der Restaurantkarte; keine Behauptung über physische Lagerflaschen. Keine privaten Bestands- oder Einkaufsdaten.
-- Browserbasierte Katalogempfehlung, kein generativer KI-Dienst, keine externen Modellaufrufe und keine neuen Kosten oder Schlüssel.
-- Eingaben werden nicht übertragen oder persistent gespeichert. Kein Formular-POST.
-- Alte Browser ohne benötigte ES-Module/AbortSignal.timeout sind nicht separat getestet.
-Geprüft: Preisauswertung, harte Budgetgrenze, aktive Artikel, Weinarten, Referenzwein, unbekannte Texte, Nulltreffer, 30 Szenarien des veröffentlichten Katalogs mit 494 Artikeln; JS-Syntax und lokaler HTTP-Abruf.
-Browsertest am 01.12.2026 durch gesperrten Mac und fehlenden Browserzugang blockiert. Visuelle Prüfung offen.
-Die gesondert vorbereitete „Letzte Flasche“-Kennzeichnung gehört nicht zu diesem Release.
+# Digitaler Sommelier · Aktualisierung 01.12.2026
+Sommelier-Einstieg in Entdeckeransicht und klassischer Karte: kontrastreiches Ocker #9b5b16 mit weißem Text.
+Erste drei Empfehlungen weiterhin innerhalb des Budgets. Optional vierter, eindeutig abgesetzter Zusatzvorschlag mit Einzelpreis und genauem Mehrpreis.
+Obergrenze: 15 Prozent über dem eingegebenen Flaschenbudget, maximal 20 EUR.
+Mehrpreis ist kein Qualitätskriterium. Zusatzvorschlag nur bei mindestens so guter Wunschpassung wie der schwächste Budgettreffer und belegtem Mehrwert: höhere Punkte desselben Kritikers als alle drei vergleichbaren Budgetweine oder höhere Komplexität im vorhandenen WINEFUNDAY-Profil als alle drei. Vergleich nur bei vollständig vorhandenen Werten. Keine erfundenen Kritikerpunkte.
+Kein qualifizierter Kandidat: drei Budgetvorschläge und transparenter Hinweis statt erzwungenem teurerem Artikel.
+Getestet: Budgetgrenzen, Aufpreiscap, fehlende Qualitätsdaten, Vergleichsbewertung, aktive Artikel, Kategorie, Rebsorten; 120 Szenarien des veröffentlichten Katalogs, davon 31 mit qualifiziertem Zusatzvorschlag.
+Kein Bestands-/Excel-/Backend-Schreibzugriff; alle Vorschläge aus öffentlichem Restaurantkatalog. Browserprüfung weiterhin durch gesperrten Mac nicht verfügbar.
