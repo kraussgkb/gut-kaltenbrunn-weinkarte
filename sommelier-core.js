@@ -56,6 +56,7 @@ export function recommend(catalog,{kind='',budget,wish=''}){
   for(const pref of requested){const value=w.assessment?.[pref.key];if(typeof value==='number'&&value>=0&&value<=10){const fit=1-Math.abs(value-pref.target)/10;score+=fit*4;if(Math.abs(value-pref.target)<=2){matches.push(pref.label);evidence++;}}}
   for(const token of tokens){if(hay.includes(token)){score+=1.5;evidence++;}}
   if(dry&&/\btrocken\w*\b/.test(hay)){score+=3;evidence++;matches.push('Trocken');}
+  if(/kirsch/.test(query)&&/kirsch/.test(hay)){score+=5;evidence++;reasons.unshift('Die Weinbeschreibung nennt Kirscharomen – passend zu Ihrem Wunsch.'+(dry&&/\btrocken\w*\b/.test(hay)?' Auch der trockene Stil entspricht Ihrer Vorliebe.':''));}
   if(matches.length)reasons.push(matches.slice(0,2).join(' · ')+': passend zu Ihrem Wunsch.');
   if(!reasons.length&&tokens.some(t=>hay.includes(t)))reasons.push('Ihr Wunsch findet sich in der Weinbeschreibung wieder.');
   if(!reasons.length)reasons.push(kind?'Passende Weinart innerhalb Ihres Budgets.':'Innerhalb Ihres Budgets auf unserer Restaurant-Weinkarte.');

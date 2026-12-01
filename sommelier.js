@@ -1,9 +1,70 @@
-import {recommend,category} from './sommelier-core.js?v=20261201-upgrade';
-const form=document.getElementById('sommelier-form'),button=document.getElementById('recommend-button'),status=document.getElementById('form-status'),container=document.getElementById('recommendations'),summary=document.getElementById('results-summary'),heading=document.getElementById('results-title');
-let catalog=null;
+import {recommend,category,euro} from './sommelier-core.js?v=20261201-ai';
+import {topicAllowed} from './sommelier-policy.js?v=20261201-ai';
+const form=document.getElementById('sommelier-form'),button=document.getElementById('recommend-button'),status=document.getElementById('form-status'),container=document.getElementById('recommendations'),summary=document.getElementById('results-summary'),heading=document.getElementById('results-title'),results=document.querySelector('.results'),thinking=document.getElementById('thinking'),stage=document.getElementById('thinking-stage'),mode=document.getElementById('advice-mode');
+let catalog=null,aiAvailable=false,busy=false;
 const money=cents=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(cents/100);
 function el(tag,cls,value){const node=document.createElement(tag);if(cls)node.className=cls;if(value!=null)node.textContent=value;return node;}
-async function load(){button.disabled=true;status.textContent='Die aktuelle Weinkarte wird geladen …';try{const r=await fetch('wines.json',{cache:'no-store',signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error();const data=await r.json();if(!Array.isArray(data))throw Error();catalog=data;button.disabled=false;status.textContent='';}catch{catalog=null;status.replaceChildren(document.createTextNode('Die Weinkarte konnte gerade nicht geladen werden. '));const retry=el('button','','Erneut versuchen');retry.type='button';retry.onclick=load;status.append(retry);}}
-function card(item,upgrade=false){const w=item.wine,article=el('article',upgrade?'recommendation recommendation-upgrade':'recommendation'),top=el('div','rec-top'),left=el('div');left.append(el('span','rec-category',category(w)||w.category),el('h3','',w.name),el('p','producer',w.producer));const price=el('div','wine-price',money(item.price));price.append(el('small','','pro Flasche'));top.append(left,price);if(upgrade){article.append(el('p','upgrade-label','Etwas darüber · Besondere Empfehlung'),el('p','upgrade-extra','+'+money(item.extra)+' über Ihrem Budget'));}article.append(top,el('p','wine-meta',[w.year,w.size,w.region||w.country].filter(Boolean).join(' · ')),el('p','reason',item.reasons.join(' ')));const link=el('a','profile','Weinprofil ansehen');link.href='index.html?id='+encodeURIComponent(w.id)+'&from=sommelier';if(upgrade)article.append(el('p','upgrade-advantage',item.advantages[0]));article.append(link);return article;}
-form.addEventListener('submit',event=>{event.preventDefault();if(!catalog)return;status.textContent='';const results=document.querySelector('.results');results.setAttribute('aria-busy','true');try{const choice={kind:form.elements.kind.value,budget:form.elements.budget.value,wish:form.elements.wish.value},answer=recommend(catalog,choice);container.replaceChildren();heading.textContent=answer.rows.length?'Unsere Vorschläge für Sie':'Noch kein passender Treffer';summary.textContent=answer.rows.length?'Bis '+money(answer.ceiling)+' pro Flasche'+(choice.kind?' · '+choice.kind:'')+(answer.reference?' · Vergleich: '+answer.reference.name+(answer.reference.year?' '+answer.reference.year:''):'')+'.':'';if(answer.relaxed)summary.append(document.createTextNode(' Zu Ihrer Beschreibung haben wir keinen eindeutigen Treffer. Diese Auswahl passt zu Weinart und Budget.'));if(answer.rows.length)answer.rows.forEach(item=>container.append(card(item)));else{const empty=el('div','empty');empty.append(el('p','','In dieser Weinart und diesem Budget finden wir auf der aktuellen Karte keinen passenden Wein.'),el('p','','Ändern Sie die Weinart oder Ihr Budget. Unser Serviceteam hilft Ihnen gerne persönlich.'));container.append(empty);}if(answer.upgrade){container.append(card(answer.upgrade,true));}else if(answer.rows.length===3){container.append(el('p','upgrade-unavailable','Knapp über Ihrem Budget gibt es gerade keine passende Zusatzempfehlung.'));}results.setAttribute('tabindex','-1');results.focus({preventScroll:true});if(matchMedia('(max-width:760px)').matches)results.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});}catch(e){status.textContent=e.message||'Die Auswahl konnte gerade nicht erstellt werden.';document.getElementById('wine-budget').focus();}finally{results.setAttribute('aria-busy','false');}});
+async function load(){
+ button.disabled=true;status.textContent='Die aktuelle Weinkarte wird geladen …';
+ try{
+  const [r,cap]=await Promise.all([fetch('wines.json',{cache:'no-store',signal:AbortSignal.timeout(15000)}),fetch('/api/sommelier',{cache:'no-store',signal:AbortSignal.timeout(8000)}).then(r=>r.ok?r.json():null).catch(()=>null)]);
+  if(!r.ok)throw Error();const data=await r.json();if(!Array.isArray(data))throw Error();catalog=data;aiAvailable=cap?.mode==='ai';button.disabled=false;status.textContent='';
+  mode.textContent=aiAvailable?'Persönliche KI-Weinberatung':'Auswahl aus unserer Weinkarte';document.getElementById('advice-note').textContent=aiAvailable?'Beschreiben Sie Ihren Geschmack oder stellen Sie eine Frage zu Wein.':'Die persönliche KI-Beratung wird vorbereitet. Bis dahin erhalten Sie Vorschläge aus unserer Weinkarte.';
+ }catch{catalog=null;status.replaceChildren(document.createTextNode('Die Weinkarte konnte gerade nicht geladen werden. '));const retry=el('button','','Erneut versuchen');retry.type='button';retry.onclick=load;status.append(retry);}
+}
+function picture(w){
+ if(!w.image)return null;
+ try{const u=new URL(w.image,location.origin);if(u.protocol!=='https:'||u.username||u.password)return null;
+ const img=el('img','bottle');img.src=u.href;img.alt=w.name+(w.year?' '+w.year:'');img.loading='lazy';img.decoding='async';img.addEventListener('error',()=>img.remove(),{once:true});return img;
+ }catch{return null;}
+}
+function card(item,upgrade=false,index=0){
+ const w=item.wine,article=el('article',upgrade?'recommendation recommendation-upgrade':'recommendation'),body=el('div','rec-body'),top=el('div','rec-top'),left=el('div');
+ article.style.setProperty('--card-order',index);
+ if(upgrade)body.append(el('p','upgrade-label','Eine besondere Entdeckung'),el('p','upgrade-extra','+'+money(item.extra)+' über Ihrem Budget'));
+ else body.append(el('p','selection-label','Ihre Auswahl · '+(index+1)));
+ left.append(el('span','rec-category',category(w)||w.category),el('h3','',w.name),el('p','producer',w.producer));
+ const price=el('div','wine-price',money(item.price));price.append(el('small','','pro Flasche'));top.append(left,price);
+ body.append(top,el('p','wine-meta',[w.year,w.size,w.region||w.country].filter(Boolean).join(' · ')),el('p','reason-label','Darum passt dieser Wein'),el('p','reason',item.reasons.join(' ')));
+ const link=el('a','profile','Diesen Wein entdecken →');link.href='index.html?id='+encodeURIComponent(w.id)+'&from=sommelier';
+ if(upgrade&&item.advantages?.[0])body.append(el('p','upgrade-advantage',item.advantages[0]));
+ body.append(link);const img=picture(w);if(img)article.append(img);article.append(body);return article;
+}
+function render(answer,choice){
+ container.replaceChildren();heading.textContent=answer.wine_related===false?'Gerne zu Wein und Genuss.':answer.rows.length?'Für Ihren Geschmack ausgewählt':'Ihre Weinfrage';
+ summary.textContent=answer.message||('Bis '+money(answer.ceiling)+' pro Flasche'+(choice.kind?' · '+choice.kind:'')+'.');
+ if(answer.relaxed)summary.append(document.createTextNode(' Ihre Beschreibung konnten wir noch nicht eindeutig zuordnen. Diese Auswahl berücksichtigt Weinart und Budget.'));
+ answer.rows.forEach((item,index)=>container.append(card(item,false,index)));
+ if(answer.upgrade)container.append(card(answer.upgrade,true,3));
+ else if(answer.rows.length)container.append(el('p','upgrade-unavailable','Knapp über Ihrem Budget ist derzeit keine passend begründete Zusatzempfehlung verfügbar.'));
+ else if(answer.wine_related!==false&&!answer.message){const empty=el('div','empty');empty.append(el('p','','In dieser Weinart und diesem Budget finden wir auf der aktuellen Karte keinen passenden Wein.'),el('p','','Ändern Sie die Weinart oder Ihr Budget. Unser Serviceteam hilft Ihnen gerne persönlich.'));container.append(empty);}
+ results.setAttribute('tabindex','-1');results.focus({preventScroll:true});
+ if(matchMedia('(max-width:760px)').matches)results.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
+}
+form.addEventListener('submit',async event=>{
+ event.preventDefault();if(!catalog||busy)return;
+ const choice={kind:form.elements.kind.value,budget:form.elements.budget.value,wish:form.elements.wish.value};
+ if(euro(choice.budget)===null){status.textContent='Bitte geben Sie ein gültiges Budget pro Flasche ein.';form.elements.budget.focus();return;}
+ if(!topicAllowed(choice.wish)){render({wine_related:false,message:'Hier geht es ausschließlich um Wein und passende Speisen. Fragen Sie zum Beispiel nach einem frischen Weißwein oder einem Wein zu Ihrem Gericht.',rows:[],upgrade:null},choice);return;}
+ busy=true;button.disabled=true;button.textContent='Auswahl wird zusammengestellt …';status.textContent='';container.replaceChildren();results.setAttribute('aria-busy','true');thinking.hidden=false;
+ stage.textContent=aiAvailable?'Sommelier überlegt …':'Passende Weine werden gesucht …';
+ let answer;
+ try{
+  if(aiAvailable){
+   const r=await fetch('/api/sommelier',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(choice),signal:AbortSignal.timeout(65000)}).catch(()=>null);
+   if(r?.status===429){const e=await r.json();throw Error(e.message||'Bitte warten Sie einen Moment vor der nächsten Anfrage.');}
+   if(r?.status===400)throw Error('Bitte prüfen Sie Ihre Angaben.');
+   if(r?.ok){answer=await r.json();if(answer.mode!=='ai'||!Array.isArray(answer.rows))throw Error('Die Beratung konnte gerade nicht abgeschlossen werden.');}
+  }
+  if(!answer){
+   stage.textContent='Restaurant-Weinkarte wird abgeglichen …';
+   await new Promise(resolve=>requestAnimationFrame(resolve));
+   answer=recommend(catalog,choice);
+   if(aiAvailable)status.textContent='Die persönliche Beratung ist gerade nicht erreichbar. Hier ist eine Auswahl aus unserer Weinkarte.';
+   else status.textContent='Auswahl aus der Weinkarte · Die persönliche KI-Beratung ist noch nicht aktiviert.';
+  }
+  render(answer,choice);
+ }catch(e){status.textContent=e.name==='TimeoutError'?'Die Beratung dauert gerade zu lange. Bitte versuchen Sie es erneut.':e.message||'Die Auswahl konnte gerade nicht erstellt werden.';}
+ finally{busy=false;button.disabled=false;button.textContent='Meine Weine finden';thinking.hidden=true;results.setAttribute('aria-busy','false');}
+});
 load();
