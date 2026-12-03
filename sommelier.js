@@ -1,5 +1,5 @@
 import {recommend,category,euro} from './sommelier-core.js?v=20261203-ai-live';
-import {topicAllowed} from './sommelier-policy.js?v=20261203-ai-live';
+import {topicAllowed} from './sommelier-policy.js?v=20261203-flavor-input';
 const form=document.getElementById('sommelier-form'),button=document.getElementById('recommend-button'),status=document.getElementById('form-status'),container=document.getElementById('recommendations'),summary=document.getElementById('results-summary'),heading=document.getElementById('results-title'),results=document.querySelector('.results'),thinking=document.getElementById('thinking'),stage=document.getElementById('thinking-stage');
 let catalog=null,aiAvailable=false,busy=false,lastView=null,restored=false;
 const SESSION_KEY='winefunday.sommelier.selection.v1';
@@ -21,7 +21,7 @@ function restoreSelection(){
   form.elements.budget.value=typeof saved.fields.budget==='string'?saved.fields.budget.slice(0,12):'';
   form.elements.wish.value=typeof saved.fields.wish==='string'?saved.fields.wish.slice(0,600):'';
   const view=saved.view,answer=view?.answer,choice=view?.choice;
-  if(!answer||!choice||!Array.isArray(answer.rows)||answer.rows.length>3)return;
+  if(!answer||answer.wine_related===false||!choice||!Array.isArray(answer.rows)||answer.rows.length>3)return;
   const ceiling=euro(choice.budget);if(!ceiling)return;
   const limit=ceiling+Math.min(2000,Math.floor(ceiling*.15)),byId=new Map(catalog.map(w=>[w.id,w])),seen=new Set();
   function current(item,isUpgrade=false){
@@ -64,6 +64,7 @@ function card(item,upgrade=false,index=0){
  body.append(link);const img=picture(w);if(img)article.append(img);article.append(body);return article;
 }
 function render(answer,choice,{restoring=false}={}){
+ if(answer.wine_related===false)status.textContent=answer.message||'Bitte stellen Sie eine Frage zu Wein oder beschreiben Sie Ihren Geschmack.';
  container.replaceChildren();heading.textContent=answer.wine_related===false?'Gerne zu Wein und Genuss.':answer.rows.length?'Für Ihren Geschmack ausgewählt':'Ihre Weinfrage';
  summary.textContent=answer.message||('Bis '+money(answer.ceiling)+' pro Flasche'+(choice.kind?' · '+choice.kind:'')+'.');
  if(answer.relaxed)summary.append(document.createTextNode(' Ihre Beschreibung konnten wir noch nicht eindeutig zuordnen. Diese Auswahl berücksichtigt Weinart und Budget.'));
