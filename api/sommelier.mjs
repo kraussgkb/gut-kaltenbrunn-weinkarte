@@ -32,7 +32,7 @@ export function validateAnswer(data,catalog,c){
  };
  const rows=data.recommendations.map(x=>item(x)),upgrade=data.upgrade?item(data.upgrade,true):null;
  if(upgrade&&!rows.length)throw Error('answer_upgrade_without_rows');
- return {mode:'ai',wine_related:true,message:data.message.slice(0,900),rows,upgrade,ceiling:c.ceiling};
+ return {mode:'ai',wine_related:true,message:rows.length?'Diese Weine passen zu Ihrer Beschreibung. Bei jedem Vorschlag erfahren Sie, warum er ausgewählt wurde.'+(upgrade?' Dazu eine besondere Entdeckung knapp über Ihrem Flaschenbudget.':''):data.message.slice(0,900),rows,upgrade,ceiling:c.ceiling};
 }
 export async function handle(request,{env=process.env,fetcher=fetch,now=Date.now,quotaFactory=quotaClient}={}){
  if(request.method==='GET')return reply({mode:configured(env)?'ai':'catalog'});
