@@ -28,7 +28,12 @@ export function validateChoice(body){
  const ceiling=euro(body.budget);if(!ceiling||ceiling>10000000)throw Error('input');
  return {kind:body.kind??'',budget:body.budget,wish:body.wish.trim(),ceiling,limit:ceiling+Math.min(2000,Math.floor(ceiling*.15))};
 }
-export function eligible(catalog,c){return catalog.filter(w=>w.active===true&&!w._archived&&euro(w.price)>0&&euro(w.price)<=c.limit&&(!c.kind||category(w)===c.kind));}
+function upgradeFormat(w,c){
+ if(euro(w.price)<=c.ceiling)return true;
+ const explicit=/magnum|doppelmagnum|großflasch|grossflasch|1[,.]5\s*(?:l|liter)|3\s*liter|halbe flasche|0[,.](?:375|5)\s*(?:l|liter)/i.test(c.wish)&&!/kein\w*\s+(?:magnum|großflasch|grossflasch)/i.test(c.wish);
+ return explicit||/0[,.]75\s*l/i.test(String(w.size??''));
+}
+export function eligible(catalog,c){return catalog.filter(w=>w.active===true&&!w._archived&&euro(w.price)>0&&euro(w.price)<=c.limit&&upgradeFormat(w,c)&&(!c.kind||category(w)===c.kind));}
 function compact(w){const keys=['name','producer','year','size','country','region','grapes','taste','sensory','note','aging','pairing'];return {id:w.id,preis_cent:euro(w.price),...Object.fromEntries(keys.map(k=>[k,str(String(w[k]??''),k==='note'?350:220)])),assessment:w.assessment?{character:str(w.assessment.character,200),description:str(w.assessment.description,650),...Object.fromEntries(Object.entries(w.assessment).filter(([,v])=>typeof v==='number'))}:null};}
 function publicWine(w){return Object.fromEntries(['id','name','producer','year','size','country','region','category','image'].map(k=>[k,w[k]]));}
 export function validateAnswer(data,catalog,c){
