@@ -1,6 +1,6 @@
 import {recommend,category,euro} from './sommelier-core.js?v=20261203-ai-live';
 import {topicAllowed} from './sommelier-policy.js?v=20261203-ai-live';
-const form=document.getElementById('sommelier-form'),button=document.getElementById('recommend-button'),status=document.getElementById('form-status'),container=document.getElementById('recommendations'),summary=document.getElementById('results-summary'),heading=document.getElementById('results-title'),results=document.querySelector('.results'),thinking=document.getElementById('thinking'),stage=document.getElementById('thinking-stage'),mode=document.getElementById('advice-mode');
+const form=document.getElementById('sommelier-form'),button=document.getElementById('recommend-button'),status=document.getElementById('form-status'),container=document.getElementById('recommendations'),summary=document.getElementById('results-summary'),heading=document.getElementById('results-title'),results=document.querySelector('.results'),thinking=document.getElementById('thinking'),stage=document.getElementById('thinking-stage');
 let catalog=null,aiAvailable=false,busy=false;
 const money=cents=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(cents/100);
 function el(tag,cls,value){const node=document.createElement(tag);if(cls)node.className=cls;if(value!=null)node.textContent=value;return node;}
@@ -9,7 +9,6 @@ async function load(){
  try{
   const [r,cap]=await Promise.all([fetch('wines.json',{cache:'no-store',signal:AbortSignal.timeout(15000)}),fetch('/api/sommelier',{cache:'no-store',signal:AbortSignal.timeout(8000)}).then(r=>r.ok?r.json():null).catch(()=>null)]);
   if(!r.ok)throw Error();const data=await r.json();if(!Array.isArray(data))throw Error();catalog=data;aiAvailable=cap?.mode==='ai';button.disabled=false;status.textContent='';
-  mode.textContent=aiAvailable?'Persönliche KI-Weinberatung':'Auswahl aus unserer Weinkarte';document.getElementById('advice-note').textContent=aiAvailable?'Beschreiben Sie Ihren Geschmack oder stellen Sie eine Frage zu Wein.':'Die persönliche KI-Beratung wird vorbereitet. Bis dahin erhalten Sie Vorschläge aus unserer Weinkarte.';
  }catch{catalog=null;status.replaceChildren(document.createTextNode('Die Weinkarte konnte gerade nicht geladen werden. '));const retry=el('button','','Erneut versuchen');retry.type='button';retry.onclick=load;status.append(retry);}
 }
 function picture(w){
