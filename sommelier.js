@@ -81,7 +81,7 @@ form.addEventListener('submit',async event=>{
  if(euro(choice.budget)===null){status.textContent='Bitte geben Sie ein gültiges Budget pro Flasche ein.';form.elements.budget.focus();return;}
  if(!topicAllowed(choice.wish)){render({wine_related:false,message:'Hier geht es ausschließlich um Wein und passende Speisen. Fragen Sie zum Beispiel nach einem frischen Weißwein oder einem Wein zu Ihrem Gericht.',rows:[],upgrade:null},choice);return;}
  busy=true;button.disabled=true;button.textContent='Auswahl wird zusammengestellt …';status.textContent='';container.replaceChildren();results.setAttribute('aria-busy','true');thinking.hidden=false;
- stage.textContent=aiAvailable?'Sommelier überlegt …':'Passende Weine werden gesucht …';
+ stage.textContent=aiAvailable?'Ihr Sommelier überlegt …':'Passende Weine werden gesucht …';
  let answer;
  try{
   if(aiAvailable){
