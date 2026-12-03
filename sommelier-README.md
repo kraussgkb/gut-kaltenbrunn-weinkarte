@@ -23,3 +23,7 @@ Schema-Vorlage Synchronisierung/sommelier_quota_setup.sql enthält einen Platzha
 Lokale API-/Oberflächentests: Arbeitsstatus, 4 Karten, Budget/IDs/Kategorie/Aktivstatus, Preisänderung, Quota-Ausfall/Limit, Herkunft und Themenfilter. SQL-Test mit Rollback: Reservierung, Tagesbudget, Abrechnung, IP-Limit, falscher Token, fehlende öffentliche Tabellenrechte.
 Echte veröffentlichte KI-Tests: Kirsch-Rotwein bei 100 EUR und mineralischer Weißwein ohne kräftiges Holz zu Fisch bei 70 EUR; jeweils 3 Budgetweine und ein Zusatzvorschlag. Die Quota-Reservierungen wurden tatsächlich abgerechnet.
 Direkte visuelle Browserprüfung auf dem Mac war durch dessen Sperrbildschirm blockiert. Oberflächenzustände wurden zusätzlich mit DOM-Simulation geprüft; Sichtprüfung auf einem verfügbaren Gerät gesondert möglich.
+
+## Rückkehr aus Weinprofilen – 03.12.2026
+Die aktuelle Auswahl mit Formularwerten, Gründen, bis drei Budgetweinen, Zusatzwein und Scrollposition wird tabbezogen in sessionStorage gespeichert. Beim Zurückgehen oder Neuladen wird sie ohne neue KI-Anfrage wiederhergestellt. Preise und Aktivstatus werden mit dem frisch geladenen Katalog abgeglichen; inaktive oder nicht mehr zum Budget passende Artikel werden ausgefiltert. Bei blockiertem/defektem Browserspeicher bleibt die normale Beratung nutzbar. Es gibt keine zusätzliche serverseitige Speicherung der Gästeeingaben.
+Regressionstest: node tests/sommelier-session.test.mjs (Navigation und Neuladen simuliert, zweimalige Rückkehr, aktuelle Preise/Aktivstatus, defekte Speicherdaten, keine neuen POST-Anfragen).
