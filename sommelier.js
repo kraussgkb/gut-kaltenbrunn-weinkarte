@@ -36,8 +36,7 @@ function render(answer,choice){
  if(answer.relaxed)summary.append(document.createTextNode(' Ihre Beschreibung konnten wir noch nicht eindeutig zuordnen. Diese Auswahl berücksichtigt Weinart und Budget.'));
  answer.rows.forEach((item,index)=>container.append(card(item,false,index)));
  if(answer.upgrade)container.append(card(answer.upgrade,true,3));
- else if(answer.rows.length)container.append(el('p','upgrade-unavailable','Knapp über Ihrem Budget ist derzeit keine passend begründete Zusatzempfehlung verfügbar.'));
- else if(answer.wine_related!==false&&!answer.message){const empty=el('div','empty');empty.append(el('p','','In dieser Weinart und diesem Budget finden wir auf der aktuellen Karte keinen passenden Wein.'),el('p','','Ändern Sie die Weinart oder Ihr Budget. Unser Serviceteam hilft Ihnen gerne persönlich.'));container.append(empty);}
+ else if(!answer.rows.length&&answer.wine_related!==false&&!answer.message){const empty=el('div','empty');empty.append(el('p','','In dieser Weinart und diesem Budget finden wir auf der aktuellen Karte keinen passenden Wein.'),el('p','','Ändern Sie die Weinart oder Ihr Budget. Unser Serviceteam hilft Ihnen gerne persönlich.'));container.append(empty);}
  results.setAttribute('tabindex','-1');results.focus({preventScroll:true});
  if(matchMedia('(max-width:760px)').matches)results.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
 }
