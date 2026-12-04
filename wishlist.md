@@ -30,3 +30,7 @@ Aktuelles main lesen und ausschließlich diese Merkliste weiterbearbeiten. WINEF
 
 ## Symbolkorrektur des Eigentümers · 04.12.2026
 Das bisherige Herzsymbol ist durch ein stilisiertes Weinglas ersetzt: herzförmiger Kelch, Stiel und Fuß. Gemerkt = gefüllte herzförmige Glasfront; Stiel und Fuß bleiben als Kontur sichtbar. Alle Merkbuttons und der Merkliste-Link verwenden dieselbe SVG-Funktion wineGlassIcon. Bedienung, Datenhaltung und Versand bleiben unverändert. Sichtbare Hilfe- und Datenschutztexte sowie Asset-Versionen sind angepasst. Die bestehenden CSS-/Datenattributnamen sind aus Kompatibilitätsgründen erhalten.
+
+
+## Abstand am Weinprofil · 04.12.2026
+Die Kategorie-Markierung und die Titelzeile stehen wieder mit sichtbarem Abstand. Ursache: Beim Einfügen des Merkbuttons war der ursprüngliche obere h1-Abstand entfallen. Ausschließlich `.detail-summary .content>.tag+.wishlist-title` erhält 16px oberen Abstand; ohne Kategorie bleibt das Layout unverändert. Die CSS-Version in index.html ist aktualisiert. Wein-, Bild-, Filter- und Merklisten-Daten bleiben unverändert.
