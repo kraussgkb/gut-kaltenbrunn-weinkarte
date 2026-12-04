@@ -14,7 +14,7 @@ export default async function handler(req,res){
  if(req.method==='POST'){
   if(!String(req.headers['content-type']||'').toLowerCase().startsWith('application/json'))return res.status(415).json({error:'content_type'});
   try{body=typeof req.body==='string'?JSON.parse(req.body):req.body;}catch{return res.status(400).json({error:'invalid'});}
-  if(!body||Buffer.byteLength(JSON.stringify(body))>6000)return res.status(413).json({error:'size'});
+  if(!body||Buffer.byteLength(JSON.stringify(body))>16384)return res.status(413).json({error:'size'});
  }
  const headers={'Content-Type':'application/json',Origin:origin||'https://www.winefunday.de'};
  const owner=body&&['contacts','export'].includes(body.action);

@@ -20,8 +20,8 @@ create table public.wine_mail_contacts (
 create table public.wine_mail_requests (
  id uuid primary key,
  contact_id uuid not null references public.wine_mail_contacts(id) on delete cascade,
- source text not null check(source in ('wine','sommelier')),
- wines jsonb not null check(jsonb_typeof(wines)='array' and jsonb_array_length(wines) between 1 and 4),
+ source text not null check(source in ('wine','sommelier','wishlist')),
+ wines jsonb not null check(jsonb_typeof(wines)='array' and jsonb_array_length(wines) between 1 and case when source='wishlist' then 100 else 4 end),
  newsletter_requested boolean not null,
  delivery_status text not null default 'sending' check(delivery_status in ('sending','sent','failed','uncertain')),
  created_at timestamptz not null default now(),
@@ -83,7 +83,7 @@ begin
   return jsonb_build_object('error','unavailable');
  end if;
  if p_email<>lower(btrim(p_email)) or length(p_email)>254 or p_email !~ '^[^[:space:]@<>]+@[^[:space:]@<>]+[.][^[:space:]@<>]+$'
- or p_source not in ('wine','sommelier') or p_ip_hash !~ '^[a-f0-9]{64}$'
+ or p_source not in ('wine','sommelier','wishlist') or p_ip_hash !~ '^[a-f0-9]{64}$'
  or p_confirm_hash !~ '^[a-f0-9]{64}$' or p_unsubscribe_hash !~ '^[a-f0-9]{64}$'
  or p_email_hash !~ '^[a-f0-9]{64}$' then return jsonb_build_object('error','invalid'); end if;
  perform pg_advisory_xact_lock(hashtextextended('wine-mail:'||p_email,0));

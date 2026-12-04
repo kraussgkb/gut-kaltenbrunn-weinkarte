@@ -56,3 +56,7 @@ Veröffentlichung erst mit Vercel-Commit-/Deployment-Abgleich und Live-Prüfung 
 - Echtversand noch nicht durchgeführt: automatische Freigabeprüfung verlangt zusätzliche ausdrückliche Zustimmung für Empfänger und Testinhalt. Nicht über andere Ausführungswege umgehen. Kein Newsletter-Opt-in für den Eigentümer angelegt.
 
 - Live-Sommelier: drei Empfehlungen plus Zusatzempfehlung und E-Mail-Formular vollständig angezeigt; Newsletter unmarkiert, kein horizontaler Überlauf. Keine Adresse eingegeben und kein Versand ausgelöst.
+
+
+## Eigentümerkorrektur: zentrale Merkliste · 04.12.2026
+Die direkte E-Mail-Box am Wein und unter Sommelier-Empfehlungen wird durch das Herz ersetzt. Versand ausschließlich gesammelt in /merkliste.html. Backendquelle wishlist, bis zu 100 Artikel; separate Newsletter-Zustimmung unverändert. Siehe wishlist.md für Datenhaltung, Dateiliste, Prüfungen und Copilot-Fortsetzung. Frühere Beschreibung direkter Formularaufrufe ist dadurch überholt.

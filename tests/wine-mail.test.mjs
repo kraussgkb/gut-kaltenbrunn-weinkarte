@@ -106,3 +106,16 @@ test('a GET link cannot confirm a newsletter or unsubscribe a contact',async()=>
  const f=fixture(),r=await f.handler(new Request('https://edge.example.test?action=confirm&token='+'a'.repeat(64)));
  assert.equal(r.status,400);assert.equal(f.stats().claimCount,0);
 });
+
+test('wishlist supports the full marked set beyond four without changing the sommelier limit',()=>{
+ const ids=Array.from({length:100},(_,i)=>'W'+i),input={...baseInput(),source:'wishlist',wineIds:ids};
+ assert.deepEqual(requestInput(input,controller).wineIds,ids);
+ assert.throws(()=>requestInput({...input,wineIds:[...ids,'one-too-many']},controller));
+ assert.throws(()=>requestInput({...input,source:'sommelier',wineIds:ids.slice(0,5)},controller));
+ assert.throws(()=>requestInput({...input,wineIds:['A','A']},controller));
+ const rows=ids.map(id=>({id,name:id,active:true,price:'€ 40,00',size:'Fl. 0,75 l'}));
+ const mail=wineMail({controller,wines:selectionSnapshot(rows,ids),source:'wishlist',requestId:crypto.randomUUID()});
+ assert.equal(mail.subject,'Ihre Merkliste · WINEFUNDAY');
+ for(const id of ids)assert.ok(mail.text.includes('index.html?id='+id+'\n'));
+ assert.ok(!mail.html.includes('Newsletter-Anmeldung bestätigen'));
+});

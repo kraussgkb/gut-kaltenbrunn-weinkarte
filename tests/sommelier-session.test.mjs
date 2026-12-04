@@ -23,10 +23,8 @@ async function page(catalog=cat){
 async function flush(){for(let i=0;i<5;i++)await new Promise(r=>setImmediate(r));}
 const first=await page();Object.assign(first.form.elements.kind,{value:'Rotwein'});first.form.elements.budget.value='50';first.form.elements.wish.value='Ich mag trockene Rotweine mit Kirsche';
 await first.form.handlers.submit({preventDefault(){}});assert.equal(first.posts,1);assert.equal(first.ids.get('recommendations').children.filter(x=>x.tag==='article').length,4);
-assert.deepEqual([...first.mailSelections.at(-1)],['W0','W1','W2','U']);
 first.context.scrollY=640;first.events.pagehide();
 const back=await page();assert.equal(back.posts,0);assert.equal(back.form.elements.kind.value,'Rotwein');assert.equal(back.form.elements.budget.value,'50');assert.match(back.form.elements.wish.value,/Kirsche/);assert.equal(back.ids.get('recommendations').children.filter(x=>x.tag==='article').length,4);assert.match(back.ids.get('recommendations').textContent,/Individueller Grund W2/);assert.equal(back.position,640);
-assert.deepEqual([...back.mailSelections.at(-1)],['W0','W1','W2','U']);
 back.context.scrollY=910;back.ids.get('recommendations').handlers.click();const backAgain=await page();assert.equal(backAgain.posts,0);assert.equal(backAgain.position,910);assert.equal(backAgain.ids.get('recommendations').children.filter(x=>x.tag==='article').length,4);
 const updated=await page(cat.map(w=>w.id==='W0'?{...w,price:45}:w));assert.equal(updated.posts,0);assert.match(updated.ids.get('recommendations').textContent,/45,00/);
 const inactive=await page(cat.map(w=>w.id==='W1'?{...w,active:false}:w));assert.equal(inactive.ids.get('recommendations').children.filter(x=>x.tag==='article').length,3);assert.equal(inactive.posts,0);

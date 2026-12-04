@@ -1,0 +1,43 @@
+/* WINEFUNDAY_WISHLIST_V1 */
+.wishlist-heart{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 44px;width:44px!important;height:44px!important;min-height:44px;padding:10px!important;border:1px solid #becdc5!important;border-radius:50%!important;background:#fff!important;color:#004438!important;cursor:pointer;line-height:1;box-sizing:border-box}
+.wishlist-heart svg,.wishlist-link svg{display:block;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.wishlist-heart[aria-pressed=true]{background:#edf4ef!important;border-color:#004438!important}
+.wishlist-heart[aria-pressed=true] svg{fill:#004438}
+.wishlist-heart:focus-visible,.wishlist-link:focus-visible,.wishlist-item a:focus-visible{outline:3px solid #b3772d;outline-offset:3px}
+.wishlist-heart:disabled{opacity:.6;cursor:wait}
+.wine-card{position:relative}
+.wine-card>.wishlist-heart{position:absolute;top:10px;right:10px;z-index:2;box-shadow:0 1px 5px #003d3220}
+.wishlist-title{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:16px}
+.wishlist-title h1{margin-top:0!important;margin-bottom:0!important;min-width:0}
+.wishlist-title>.wishlist-heart{margin-top:3px}
+.wishlist-toolbar{display:flex;justify-content:flex-end;margin-bottom:12px}
+.wishlist-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:7px 12px;border:1px solid #becdc5;border-radius:24px;color:#004438!important;background:#fff;text-decoration:none!important;font:600 15px/1.2 Arimo,Arial,sans-serif;box-sizing:border-box;white-space:nowrap}
+.wishlist-count{display:inline-flex;align-items:center;justify-content:center;min-width:21px;height:21px;border-radius:12px;background:#004438;color:#fff;font-size:12px;padding:0 4px;box-sizing:border-box}
+.detail-nav:has(.wishlist-link),body>header:has(.wishlist-link){flex-wrap:wrap;gap:12px}
+.detail-nav .wishlist-link{margin-left:auto}
+.wishlist-rec-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.wishlist-rec-actions .profile{margin-top:0}
+.wishlist-feedback{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10000;max-width:min(480px,calc(100vw - 32px));width:max-content;padding:14px 18px;border:1px solid #becdc5;border-radius:10px;background:#fff;color:#004438;font:15px/1.4 Arimo,Arial,sans-serif;box-shadow:0 5px 25px #0002}
+.wishlist-feedback[hidden]{display:none}
+.wishlist-page{box-sizing:border-box;max-width:980px;margin:0 auto;padding:24px 24px 64px;color:#243a32;font:16px/1.5 Arimo,Arial,sans-serif}
+.wishlist-page .wishlist-brand{display:block;width:170px;height:auto;margin-bottom:20px}
+.wishlist-page nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:30px}
+.wishlist-page nav a{color:#004438;text-underline-offset:4px}
+.wishlist-page h1{font:400 36px/1.2 Georgia,serif;color:#004438;margin:0 0 8px}
+.wishlist-page h1:focus{outline:none}
+.wishlist-page #wishlist-total{margin:0 0 22px}
+.wishlist-page #wishlist-status,.wishlist-page #wishlist-storage-note{font-size:14px}
+.wishlist-items{display:grid;gap:12px}
+.wishlist-item{display:grid;grid-template-columns:76px minmax(0,1fr) 44px;align-items:center;gap:18px;border:1px solid #d5ded8;border-radius:12px;padding:18px;background:#fff;box-sizing:border-box}
+.wishlist-item:not(:has(.wishlist-bottle)){grid-template-columns:minmax(0,1fr) 44px}
+.wishlist-bottle{width:76px;height:136px;object-fit:contain}
+.wishlist-item h2{margin:0;font:400 23px/1.25 Georgia,serif;overflow-wrap:anywhere}
+.wishlist-item h2 a{color:#004438;text-decoration:none}
+.wishlist-item p{margin:5px 0}
+.wishlist-item .wishlist-meta{font-size:14px;color:#56665b}
+.wishlist-price{color:#004438}
+.wishlist-empty{padding:28px 20px;background:#f4f7f3;border:1px solid #d5ded8;border-radius:12px}
+.wishlist-empty[hidden],#wishlist-mail[hidden],#wishlist-retry[hidden]{display:none}
+.wishlist-empty a{display:inline-flex;align-items:center;min-height:44px;color:#004438}
+.wishlist-page .wine-mail-panel{max-width:680px}
+@media(max-width:580px){.wishlist-page{padding:22px 16px 48px}.wishlist-page h1{font-size:32px}.wishlist-item{grid-template-columns:55px minmax(0,1fr) 44px;padding:14px 12px;gap:10px}.wishlist-bottle{width:55px;height:115px}.wishlist-item h2{font-size:20px}.wishlist-producer{font-size:14px}.wishlist-item .wishlist-meta{font-size:13px}.wishlist-title{gap:10px}}

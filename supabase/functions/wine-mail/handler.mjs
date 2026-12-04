@@ -89,7 +89,7 @@ export function createHandler({root,service,createTransport,fetcher=fetch,now=()
    }
    if(!ALLOWED.has(origin))return reply({error:'origin'},403);
    if(!String(req.headers.get('content-type')||'').toLowerCase().startsWith('application/json'))return reply({error:'content_type'},415);
-   const raw=await req.text();if(encoder.encode(raw).length>6000)return reply({error:'size'},413);
+   const raw=await req.text();if(encoder.encode(raw).length>16384)return reply({error:'size'},413);
    let input;try{input=JSON.parse(raw);}catch{return reply({error:'invalid'},400);}
    if(!input||typeof input!=='object')return reply({error:'invalid'},400);
    if(['contacts','export'].includes(input.action)){
@@ -134,7 +134,7 @@ export function createHandler({root,service,createTransport,fetcher=fetch,now=()
    const claim=await db('rpc/wine_mail_claim','POST',{p_request:data.requestId,p_email:data.email,p_source:data.source,p_wines:wines,p_newsletter:data.newsletter,p_confirm_hash:await digest(confirmToken),p_unsubscribe_hash:await digest(unsubscribeToken),p_email_hash:await sign('email:'+data.email),p_ip_hash:await sign('ip:'+new Date(now()).toISOString().slice(0,10)+':'+(req.headers.get('x-wine-client-ip')||req.headers.get('x-forwarded-for')||'unknown')),p_consent_version:CONSENT_VERSION,p_consent_text:consentText(config.controller)});
    if(claim.error)return reply({error:claim.error},claim.error==='rate_limited'?429:503,claim.error==='rate_limited'?{'Retry-After':'300'}:{});
    if(!claim.send)return claim.status==='sent'?reply({ok:true,status:'sent'}):reply({error:'delivery_pending'},409);
-   const message=wineMail({controller:config.controller,wines,confirmToken:claim.confirmationNeeded?confirmToken:null,unsubscribeToken:claim.unsubscribeIncluded?unsubscribeToken:null,requestId:data.requestId});
+   const message=wineMail({controller:config.controller,wines,confirmToken:claim.confirmationNeeded?confirmToken:null,unsubscribeToken:claim.unsubscribeIncluded?unsubscribeToken:null,requestId:data.requestId,source:data.source});
    let t,status='failed';
    try{
     t=await transport();
