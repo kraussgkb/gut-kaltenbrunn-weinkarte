@@ -1,0 +1,39 @@
+/* WINEFUNDAY_CATALOG_UX_V1 — scoped to the restaurant wine catalogue. */
+.card.wine-card{display:flex;flex-direction:column;height:auto;min-height:0;min-width:0}
+.wine-card .card-open{display:flex;flex-direction:column;flex:1;min-width:0;color:inherit;text-decoration:none}
+.wine-card .card-open:focus-visible,.wine-card select:focus-visible,.estate-more summary:focus-visible,.catalog-instagram a:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.wine-card .txt{min-width:0;height:auto;overflow:visible}
+.wine-card .producer{white-space:normal;overflow:visible;overflow-wrap:anywhere}
+.wine-card .taste-preview{font-size:14px;line-height:1.45;color:#45574f;margin:12px 0 0}
+.wine-card .quick{margin-top:auto;padding-top:14px;flex-wrap:wrap}
+.card-variants{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;margin:0 24px 20px;font-size:13px;font-weight:700;color:var(--g)}
+.card-variants select{width:100%;min-width:0;min-height:44px;background:#fff;color:var(--g);border:1px solid #8fa99b;border-radius:8px;padding:8px;font:inherit}
+.catalog-instagram{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 12px;margin:24px 0;color:var(--g);font-size:14px;text-align:center}
+.catalog-instagram a{color:var(--g);font-weight:700;text-underline-offset:4px;padding:8px 0}
+.sensory-list{display:grid;gap:14px;margin:14px 0}
+.sensory-list>div{border-left:3px solid var(--gold);padding-left:12px}
+.sensory-list dt{font-weight:700;color:var(--g);margin:0 0 3px}
+.sensory-list dd{margin:0;line-height:1.55;color:#45574f}
+.sensory-taste{color:#45574f;line-height:1.6}
+.estate-story p{font-size:15px;line-height:1.6;color:#45574f}
+.estate-more{margin-top:9px}
+.estate-more summary{cursor:pointer;color:var(--g);font-size:14px;font-weight:700;padding:10px 0;min-height:44px}
+.estate-more p{margin:3px 0 12px}
+.detail-summary .article-no{margin:20px 0 0;border-top:1px solid var(--line);border-bottom:0;padding:12px 0 0;font-size:12px;color:#596562}
+.to-top:not(.visible){pointer-events:none}
+@media(max-width:580px){
+ .card.wine-card{display:flex!important;grid-template-columns:none!important;margin-bottom:12px}
+ .wine-card .card-open{display:grid;grid-template-columns:94px minmax(0,1fr);align-items:start}
+ .wine-card.card .pic{width:auto;height:150px!important;margin:8px 0 8px 6px!important;padding:5px!important;border-top-width:3px}
+ .wine-card.card .pic img{max-height:136px!important}
+ .wine-card.card .txt{height:auto;min-height:166px;padding:14px 12px 14px 14px!important}
+ .wine-card.card h2{height:auto!important;min-height:0!important;line-height:1.2!important;font-size:18px!important;display:block;overflow:visible;margin:6px 0!important}
+ .wine-card.card .producer{font-size:13px!important;line-height:1.3!important}
+ .wine-card .taste-preview{font-size:13px;line-height:1.4;margin:8px 0 0}
+ .wine-card.card .quick{margin-top:9px;padding-top:8px;gap:5px}
+ .wine-card.card .quick span{font-size:13px!important}
+ .card-variants{margin:0 12px 12px 14px;gap:9px;font-size:13px}
+ .card-variants select{min-height:44px}
+ .catalog-instagram{font-size:13px;margin:20px 0}
+}
+@media(prefers-reduced-motion:reduce){.card.wine-card{transition:none}.card.wine-card:hover{transform:none}.to-top{transition:none}}
