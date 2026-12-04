@@ -5,10 +5,15 @@ let storage;try{storage=localStorage;}catch{}
 const store=new WishlistStore(storage),page=document.getElementById('wishlist-list');
 let catalogue=null,loading=false,busy=false,renderPending=false,frame=0,toastTimer;
 const element=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};
-function heartIcon(){
+function wineGlassIcon(){
  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
  svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
- const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d','M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z');svg.append(path);return svg;
+ svg.classList.add('wishlist-wineglass');
+ const bowl=document.createElementNS(svg.namespaceURI,'path');bowl.classList.add('wishlist-glass-bowl');
+ bowl.setAttribute('d','M12 5.2C9.8 1.8 4 2.5 4 6.8c0 3.3 4 6 8 8.7 4-2.7 8-5.4 8-8.7 0-4.3-5.8-5-8-1.6Z');
+ const stem=document.createElementNS(svg.namespaceURI,'path');stem.classList.add('wishlist-glass-stem');
+ stem.setAttribute('d','M12 15.5V22M8 22h8');
+ svg.append(bowl,stem);return svg;
 }
 function announce(text){
  let note=document.getElementById('wishlist-feedback');
@@ -16,7 +21,7 @@ function announce(text){
  clearTimeout(toastTimer);note.textContent=text;note.hidden=false;toastTimer=setTimeout(()=>{note.hidden=true;},6000);
 }
 function heart(id,name=''){
- const b=element('button','wishlist-heart');b.type='button';b.dataset.wishlistId=id;b.dataset.wishlistName=name;b.append(heartIcon());updateHeart(b);return b;
+ const b=element('button','wishlist-heart');b.type='button';b.dataset.wishlistId=id;b.dataset.wishlistName=name;b.append(wineGlassIcon());updateHeart(b);return b;
 }
 function updateHeart(button){
  const selected=store.read().includes(button.dataset.wishlistId),name=button.dataset.wishlistName;
@@ -24,7 +29,7 @@ function updateHeart(button){
  button.setAttribute('aria-label',text);button.setAttribute('aria-pressed',String(selected));button.title=text;button.disabled=busy;
 }
 function navLink(){
- const a=element('a','wishlist-link');a.href='merkliste.html';a.append(heartIcon(),document.createTextNode('Merkliste '),element('span','wishlist-count','0'));return a;
+ const a=element('a','wishlist-link');a.href='merkliste.html';a.append(wineGlassIcon(),document.createTextNode('Merkliste '),element('span','wishlist-count','0'));return a;
 }
 function decorate(){
  document.querySelectorAll('.wine-card,.recommendation').forEach(card=>{

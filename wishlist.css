@@ -2,7 +2,7 @@
 .wishlist-heart{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 44px;width:44px!important;height:44px!important;min-height:44px;padding:10px!important;border:1px solid #becdc5!important;border-radius:50%!important;background:#fff!important;color:#004438!important;cursor:pointer;line-height:1;box-sizing:border-box}
 .wishlist-heart svg,.wishlist-link svg{display:block;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 .wishlist-heart[aria-pressed=true]{background:#edf4ef!important;border-color:#004438!important}
-.wishlist-heart[aria-pressed=true] svg{fill:#004438}
+.wishlist-heart[aria-pressed=true] .wishlist-glass-bowl{fill:currentColor}
 .wishlist-heart:focus-visible,.wishlist-link:focus-visible,.wishlist-item a:focus-visible{outline:3px solid #b3772d;outline-offset:3px}
 .wishlist-heart:disabled{opacity:.6;cursor:wait}
 .wine-card{position:relative}

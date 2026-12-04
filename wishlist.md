@@ -1,7 +1,7 @@
 # WINEFUNDAY Merkliste · 04.12.2026
-Marker WINEFUNDAY_WISHLIST_V1. Eigentümerauftrag: ausschließlich ein Herz am Wein; eine zentrale Merkliste sammelt die markierten Artikel und bietet dort den E-Mail-Versand an. Kein E-Mail-Formular mehr auf einzelnen Weinprofilen oder unter Sommelier-Ergebnissen.
+Marker WINEFUNDAY_WISHLIST_V1. Eigentümerauftrag: ein Weinglas mit herzförmiger Glasfront am Wein; eine zentrale Merkliste sammelt die markierten Artikel und bietet dort den E-Mail-Versand an. Kein E-Mail-Formular mehr auf einzelnen Weinprofilen oder unter Sommelier-Ergebnissen.
 
-- Ein Herz auf jeder Karte, am Titel des Weinprofils und bei jeder Sommelier-Empfehlung. Erneutes Antippen entfernt nur den exakten Artikel.
+- Ein Weinglas mit herzförmiger Glasfront auf jeder Karte, am Titel des Weinprofils und bei jeder Sommelier-Empfehlung. Erneutes Antippen entfernt nur den exakten Artikel.
 - Zentraler Link Merkliste mit Anzahl. /merkliste.html zeigt alle gemerkten Weine und genau ein gemeinsames Formular.
 - Speicherung ausschließlich als {version:1,wineIds:[...]} unter winefunday.wishlist.v1 im lokalen Browser. Keine E-Mail-Adresse, Besucherkennung, Anmeldung oder Geräte-Fingerabdruck. Geräte/Browser bleiben getrennt. Andere Tabs desselben Browsers werden über storage aktualisiert. Gesperrter Speicher: transparente vorübergehende Auswahl im Seitenspeicher.
 - IDs erhalten Jahrgang und Flaschengröße. Flaschengrößen wechseln niemals die bereits gemerkte ID. Keine Preise, Bilder oder Weinmaster-Daten ändern.
@@ -26,3 +26,7 @@ Elf geschützte Dateien einschließlich Weindaten, Bildzuordnungen, Social und S
 
 ## Copilot-Fortsetzung
 Aktuelles main lesen und ausschließlich diese Merkliste weiterbearbeiten. WINEFUNDAY_WINE_MAIL_V1, WINEFUNDAY_CATALOG_UX_V1, WINEFUNDAY_LINK_PREVIEW_V1 und sämtliche Social-/Bildschutzregeln erhalten. Keine direkte E-Mail-Box am Wein wiederherstellen und keine Auswahl beim Größenwechsel zusammenführen. Keine Besucherprofile oder Newsletter-Zustimmungen aus dem Herz ableiten.
+
+
+## Symbolkorrektur des Eigentümers · 04.12.2026
+Das bisherige Herzsymbol ist durch ein stilisiertes Weinglas ersetzt: herzförmiger Kelch, Stiel und Fuß. Gemerkt = gefüllte herzförmige Glasfront; Stiel und Fuß bleiben als Kontur sichtbar. Alle Merkbuttons und der Merkliste-Link verwenden dieselbe SVG-Funktion wineGlassIcon. Bedienung, Datenhaltung und Versand bleiben unverändert. Sichtbare Hilfe- und Datenschutztexte sowie Asset-Versionen sind angepasst. Die bestehenden CSS-/Datenattributnamen sind aus Kompatibilitätsgründen erhalten.
