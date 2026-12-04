@@ -119,3 +119,18 @@ test('wishlist supports the full marked set beyond four without changing the som
  for(const id of ids)assert.ok(mail.text.includes('index.html?id='+id+'\n'));
  assert.ok(!mail.html.includes('Newsletter-Anmeldung bestätigen'));
 });
+
+test('all wine emails include one direct Instagram link and matching plaintext invitation',()=>{
+ const url='https://www.instagram.com/winefundaysocialclub/';
+ for(const source of ['wine','sommelier','wishlist']){
+  for(const newsletter of [false,true]){
+   const message=wineMail({controller,wines:selectionSnapshot(catalog,['CH801-1-NV']),source,requestId:crypto.randomUUID(),confirmToken:newsletter?'a'.repeat(64):null});
+   assert.equal(message.html.split('href="'+url+'"').length-1,1);
+   assert.equal(message.text.split(url).length-1,1);
+   assert.ok(message.html.includes('Noch mehr Weininspiration?'));
+   assert.ok(message.text.includes('Entdecken Sie Geschichten, Empfehlungen und besondere Weinmomente im WINEFUNDAY Social Club.'));
+   assert.ok(!/instagram[^"\\s]*[?]/i.test(message.html));
+   assert.equal(message.html.includes('Newsletter-Anmeldung bestätigen'),newsletter);
+  }
+ }
+});

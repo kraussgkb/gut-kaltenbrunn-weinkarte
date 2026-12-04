@@ -60,3 +60,9 @@ Veröffentlichung erst mit Vercel-Commit-/Deployment-Abgleich und Live-Prüfung 
 
 ## Eigentümerkorrektur: zentrale Merkliste · 04.12.2026
 Die direkte E-Mail-Box am Wein und unter Sommelier-Empfehlungen wird durch das Herz ersetzt. Versand ausschließlich gesammelt in /merkliste.html. Backendquelle wishlist, bis zu 100 Artikel; separate Newsletter-Zustimmung unverändert. Siehe wishlist.md für Datenhaltung, Dateiliste, Prüfungen und Copilot-Fortsetzung. Frühere Beschreibung direkter Formularaufrufe ist dadurch überholt.
+
+
+## Instagram in der Weinauswahl-E-Mail · 04.12.2026
+Eigentümerauftrag: zentraler Instagram-Link mit passendem Text in jeder angeforderten Weinauswahl und Merkliste. Unter den Weinartikeln erscheint ein mittig gesetzter, heller Abschnitt mit „Noch mehr Weininspiration?“, dem Text „Entdecken Sie Geschichten, Empfehlungen und besondere Weinmomente im WINEFUNDAY Social Club.“ und dem grünen Button „Auf Instagram entdecken“. Direktziel: https://www.instagram.com/winefundaysocialclub/; Profilname darunter, derselbe Direktlink auch in der Textfassung. Keine Weiterleitung, Kampagnenparameter, externen Trackingbilder oder automatische Newsletter-Anmeldung.
+Nur core.mjs, der Template-Test und diese Dokumentation geändert. Bestehende Authentifizierung, Datenbank-/Versandlogik, Einwilligungsversion und Bilder bleiben unverändert. Die gesonderte Freistellung der Flaschenbilder wartet weiterhin auf die ausdrückliche Auswahl des Bearbeitungswegs; der verworfene Bildwerkzeug-Entwurf wird nicht verwendet. HTML-Vorschau und Versand-Tests ausschließlich lokal/simuliert; kein echter E-Mail-Test ohne die noch ausstehende separate Versandfreigabe.
+Die HTML-Fassung enthält explizite UTF-8- und Viewport-Angaben für korrekte Darstellung in der Vorschau und auf mobilen Geräten.
