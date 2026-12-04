@@ -1,3 +1,4 @@
+import {mountWineMailForm} from './wine-mail-form.js?v=20261204-1';
 import {recommend,category,euro} from './sommelier-core.js?v=20261203-ai-live';
 import {topicAllowed} from './sommelier-policy.js?v=20261203-flavor-input';
 const form=document.getElementById('sommelier-form'),button=document.getElementById('recommend-button'),status=document.getElementById('form-status'),container=document.getElementById('recommendations'),summary=document.getElementById('results-summary'),heading=document.getElementById('results-title'),results=document.querySelector('.results'),thinking=document.getElementById('thinking'),stage=document.getElementById('thinking-stage');
@@ -72,6 +73,7 @@ function render(answer,choice,{restoring=false}={}){
  if(answer.upgrade)container.append(card(answer.upgrade,true,3));
  else if(!answer.rows.length&&answer.wine_related!==false&&!answer.message){const empty=el('div','empty');empty.append(el('p','','In dieser Weinart und diesem Budget finden wir auf der aktuellen Karte keinen passenden Wein.'),el('p','','Ändern Sie die Weinart oder Ihr Budget. Unser Serviceteam hilft Ihnen gerne persönlich.'));container.append(empty);}
  lastView={answer,choice};
+ mountWineMailForm(document.getElementById('selection-mail'),{wineIds:[...answer.rows.map(item=>item.wine.id),...(answer.upgrade?[answer.upgrade.wine.id]:[])],source:'sommelier'});
  if(!restoring)saveSelection();
  results.setAttribute('tabindex','-1');if(!restoring)results.focus({preventScroll:true});
  if(!restoring&&matchMedia('(max-width:760px)').matches)results.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
@@ -81,6 +83,7 @@ form.addEventListener('submit',async event=>{
  const choice={kind:form.elements.kind.value,budget:form.elements.budget.value,wish:form.elements.wish.value};
  if(euro(choice.budget)===null){status.textContent='Bitte geben Sie ein gültiges Budget pro Flasche ein.';form.elements.budget.focus();return;}
  if(!topicAllowed(choice.wish)){render({wine_related:false,message:'Hier geht es ausschließlich um Wein und passende Speisen. Fragen Sie zum Beispiel nach einem frischen Weißwein oder einem Wein zu Ihrem Gericht.',rows:[],upgrade:null},choice);return;}
+ mountWineMailForm(document.getElementById('selection-mail'),{wineIds:[],source:'sommelier'});
  busy=true;button.disabled=true;button.textContent='Auswahl wird zusammengestellt …';status.textContent='';container.replaceChildren();results.setAttribute('aria-busy','true');thinking.hidden=false;
  stage.textContent=aiAvailable?'Ihr Sommelier überlegt …':'Passende Weine werden gesucht …';
  let answer;

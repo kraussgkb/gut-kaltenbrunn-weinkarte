@@ -1,0 +1,32 @@
+/* WINEFUNDAY_WINE_MAIL_V1 */
+.wine-mail-panel{padding:22px;border:1px solid #becdc5;border-radius:12px;background:#f4f7f3;color:#004438;margin:24px 0}
+.wine-mail-panel[hidden]{display:none}
+.wine-mail-panel h3{margin:0 0 12px;font-size:23px;line-height:1.25;color:#004438}
+.wine-mail-panel p{font-size:16px;line-height:1.5}
+.wine-mail-form{display:grid;gap:14px}
+.wine-mail-email-label{font-weight:700;font-size:16px}
+.wine-mail-form input[type=email]{box-sizing:border-box;width:100%;min-width:0;min-height:48px;border:1px solid #8da597;border-radius:8px;background:#fff;color:#243a32;padding:12px;font:inherit;font-size:16px}
+.wine-mail-opt{display:flex;align-items:flex-start;gap:12px;font-size:15px;line-height:1.5;padding:12px 0}
+.wine-mail-opt input{appearance:auto;flex:0 0 auto;width:22px;height:22px;margin:1px 0 0;accent-color:#004438}
+.wine-mail-panel .wine-mail-note{font-size:14px;line-height:1.5;margin:0;color:#43594d}
+.wine-mail-panel a{color:#004438;text-underline-offset:4px}
+.wine-mail-submit,.wine-mail-secondary{font:inherit;font-weight:700;min-height:48px;padding:12px 18px;border:1px solid #004438;border-radius:8px;background:#004438;color:#fff;cursor:pointer}
+.wine-mail-secondary{background:#fff;color:#004438}
+.wine-mail-submit:disabled{opacity:.65;cursor:default}
+.wine-mail-submit:focus-visible,.wine-mail-secondary:focus-visible,.wine-mail-form input:focus-visible,.wine-mail-panel a:focus-visible{outline:3px solid #b3772d;outline-offset:3px}
+.wine-mail-panel .wine-mail-status{font-size:15px;margin:6px 0 0}
+.wine-mail-honey{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
+.wine-mail-page{max-width:780px;margin:40px auto;padding:0 20px;color:#243a32;font:16px/1.6 Inter,Arial,sans-serif}
+.wine-mail-page h1,.wine-mail-page h2{color:#004438}
+.wine-mail-page a{color:#004438;text-underline-offset:4px}
+.wine-mail-page .brand{width:180px;max-width:70%;height:auto;display:block;margin:0 0 24px}
+.wine-mail-admin{max-width:1180px}
+.wine-mail-toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:24px 0}
+.wine-mail-toolbar label{display:grid;gap:5px}
+.wine-mail-toolbar input,.wine-mail-toolbar select{font:inherit;padding:10px;min-height:44px;border:1px solid #8da597;border-radius:6px;background:#fff}
+.wine-mail-table-wrap{overflow:auto}
+.wine-mail-table{border-collapse:collapse;width:100%;font-size:14px}
+.wine-mail-table td,.wine-mail-table th{padding:12px 10px;text-align:left;border-bottom:1px solid #d5ded8;vertical-align:top}
+.wine-mail-table td:first-child{overflow-wrap:anywhere;min-width:210px}
+.wine-mail-pagination{display:flex;gap:12px;margin:20px 0;align-items:center}
+@media(max-width:580px){.wine-mail-panel{padding:18px;margin:20px 0}.wine-mail-panel h3{font-size:21px}.wine-mail-submit{width:100%}}
