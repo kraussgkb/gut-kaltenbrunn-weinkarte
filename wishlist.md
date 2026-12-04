@@ -34,3 +34,8 @@ Das bisherige Herzsymbol ist durch ein stilisiertes Weinglas ersetzt: herzförmi
 
 ## Abstand am Weinprofil · 04.12.2026
 Die Kategorie-Markierung und die Titelzeile stehen wieder mit sichtbarem Abstand. Ursache: Beim Einfügen des Merkbuttons war der ursprüngliche obere h1-Abstand entfallen. Ausschließlich `.detail-summary .content>.tag+.wishlist-title` erhält 16px oberen Abstand; ohne Kategorie bleibt das Layout unverändert. Die CSS-Version in index.html ist aktualisiert. Wein-, Bild-, Filter- und Merklisten-Daten bleiben unverändert.
+
+
+## Merkliste und Instagram in der Weinliste · 04.12.2026
+Eigentümerkorrektur: Der zentrale Merkliste-Link steht in der Weinliste mittig unter dem Instagram-Link, unmittelbar vor Weinanzahl und Filter-zurücksetzen. Er sitzt nicht mehr oben in der Filterkarte. Kompakter grüner Button, mindestens 48px hoch und 208px breit, kontrastierender Zähler; Merkfunktion, Auswahl und Detail-/Sommelier-Navigation bleiben unverändert. Die Navigation wird bei Filteränderungen nicht dupliziert.
+Nur der Instagram-Link unter Sommeliers Choice erhält Kamera-SVG, hellen Hintergrund, Beschriftung „Inspiration auf Instagram“, Profilname und externen Pfeil. Ziel, neuer Tab und rel-Schutz bleiben erhalten. Die geschützte Social-/Community-Sektion in insight.js/analytics.js ist unverändert. Versionsparameter in index.html aktualisiert.

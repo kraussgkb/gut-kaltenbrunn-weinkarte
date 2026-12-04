@@ -44,10 +44,14 @@ function decorate(){
  if(title&&id&&!content.querySelector('.wishlist-heart')){
   const row=element('div','wishlist-title');title.replaceWith(row);row.append(title,heart(id,title.textContent));
  }
- const nav=document.querySelector('.detail-nav')||document.querySelector('.filter-card')||document.querySelector('body>header');
- if(nav&&!nav.querySelector('.wishlist-link')){
-  if(nav.classList.contains('filter-card')){const bar=element('nav','wishlist-toolbar');bar.setAttribute('aria-label','Meine Weinauswahl');bar.append(navLink());nav.prepend(bar);}
-  else nav.append(navLink());
+ const results=document.querySelector('.resultbar');
+ if(results){
+  if(!document.querySelector('.wishlist-toolbar')){
+   const bar=element('nav','wishlist-toolbar');bar.setAttribute('aria-label','Meine Weinauswahl');bar.append(navLink());results.before(bar);
+  }
+ }else{
+  const nav=document.querySelector('.detail-nav')||document.querySelector('body>header');
+  if(nav&&!nav.querySelector('.wishlist-link'))nav.append(navLink());
  }
  sync();
 }
