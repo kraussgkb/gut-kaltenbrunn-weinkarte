@@ -1,3 +1,39 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><meta name="referrer" content="no-referrer"><title>Meine Merkliste · WINEFUNDAY</title><link rel="stylesheet" href="typography.css?v=20261125"><link rel="stylesheet" href="wine-mail.css?v=20261204-1"><link rel="stylesheet" href="wishlist.css?v=20261204-glass"><script src="wine-image-overrides.js?v=master-20261009"></script><script type="module" src="wishlist.js?v=20261204-glass"></script></head>
-<body style="margin:0;background:#f9f6f3"><main class="wishlist-page"><a href="index.html?restore=1"><img class="wishlist-brand" src="winefunday-logo.png" alt="WINEFUNDAY"></a><nav aria-label="Seitennavigation"><a href="index.html?restore=1">← Zur Weinkarte</a><a href="sommelier.html">Zum Sommelier</a></nav><h1 tabindex="-1">Meine Merkliste</h1><p id="wishlist-total">0 gemerkte Weine</p><p id="wishlist-storage-note"></p><p id="wishlist-status" role="status" aria-live="polite"></p><button id="wishlist-retry" class="wine-mail-secondary" type="button" hidden>Weine erneut laden</button><section id="wishlist-empty" class="wishlist-empty" hidden><p>Ihre Merkliste ist noch leer. Tippen Sie bei einem Wein auf das Weinglas, um ihn hier zu sammeln.</p><a href="index.html?restore=1">Weine entdecken →</a></section><div id="wishlist-list" class="wishlist-items"></div><section id="wishlist-mail" hidden></section><p><a href="weinpost-datenschutz.html">Datenschutzhinweise</a></p></main></body></html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><meta name="referrer" content="no-referrer">
+<title>Meine Merkliste · WINEFUNDAY</title>
+<link rel="stylesheet" href="typography.css?v=20261125"><link rel="stylesheet" href="wine-mail.css?v=20261204-1"><link rel="stylesheet" href="wishlist.css?v=20261204-page-design">
+<script src="wine-image-overrides.js?v=master-20261009"></script><script type="module" src="wishlist.js?v=20261204-placement"></script>
+</head>
+<body class="wishlist-body">
+<main class="wishlist-page">
+<header class="wishlist-header">
+<a class="wishlist-brand-link" href="index.html?restore=1" aria-label="WINEFUNDAY – Zur Weinkarte"><img class="wishlist-brand" src="hofladen/winefunday-original.png" width="1254" height="1254" alt="WINEFUNDAY Social Club"></a>
+<nav aria-label="Seitennavigation">
+<a href="index.html?restore=1"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m10 5-7 7 7 7M3 12h18"/></svg>Zur Weinkarte</a>
+<a href="sommelier.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v4a5 5 0 0 1-10 0V3ZM12 12v9M8 21h8M7 6h10"/></svg>Zum Sommelier</a>
+</nav>
+<p class="wishlist-eyebrow">Für später gesammelt</p>
+<h1 tabindex="-1">Meine Merkliste</h1>
+<p class="wishlist-intro">Ihre Lieblingsweine an einem Ort – als Auswahl zum Nachlesen und Wiederentdecken.</p>
+<p id="wishlist-total" aria-live="polite">0 gemerkte Weine</p>
+</header>
+<div class="wishlist-layout">
+<section class="wishlist-selection" aria-label="Gemerkte Weine">
+<p id="wishlist-status" role="status" aria-live="polite"></p>
+<button id="wishlist-retry" class="wine-mail-secondary" type="button" hidden>Weine erneut laden</button>
+<section id="wishlist-empty" class="wishlist-empty" hidden>
+<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5.2C9.8 1.8 4 2.5 4 6.8c0 3.3 4 6 8 8.7 4-2.7 8-5.4 8-8.7 0-4.3-5.8-5-8-1.6Z"/><path d="M12 15.5V22M8 22h8"/></svg>
+<h2>Hier ist Platz für Ihre Lieblingsweine</h2>
+<p>Tippen Sie bei einem Wein auf das Weinglas, um ihn hier zu sammeln.</p>
+<a href="index.html?restore=1">Weine entdecken →</a>
+</section>
+<div id="wishlist-list" class="wishlist-items"></div>
+</section>
+<section id="wishlist-mail" hidden></section>
+</div>
+<footer class="wishlist-footer"><p id="wishlist-storage-note"></p><a href="weinpost-datenschutz.html">Datenschutzhinweise</a></footer>
+</main>
+</body>
+</html>
