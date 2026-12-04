@@ -1,0 +1,22 @@
+{
+  "marker": "WINEFUNDAY_WINE_MAIL_V1",
+  "projectId": "prj_0xAN9LhnCqK3EYHPx6nNX8IM15f4",
+  "teamId": "team_2LIqDooQAtmwYdMnPddC79cc",
+  "routeId": "1c27a304-58e1-4e60-a09c-00f89c0825a1",
+  "publishedVersionId": "1b46b332-11ea-4823-9e78-787c0d9ca572",
+  "position": {
+    "placement": "before",
+    "referenceId": "aa84c319-b1f4-4a39-8a33-e57d6790158c"
+  },
+  "route": {
+    "name": "WINEFUNDAY private Weinkontakte",
+    "description": "Exakter Kontakt-API-Pfad vor allgemeiner Weinkeller-Weiterleitung; vorhandene HttpOnly-Sitzung, Eigentümerprüfung und no-store im wine-mail-Backend.",
+    "enabled": true,
+    "srcSyntax": "equals",
+    "route": {
+      "src": "/weinkeller/wine-mail-api",
+      "dest": "https://ohyrmkopbjgevgzucila.supabase.co/functions/v1/wine-mail",
+      "respectOriginCacheControl": true
+    }
+  }
+}

@@ -34,7 +34,7 @@ Schemaquelle: Synchronisierung/wine-mail-setup.sql. Bereits über Migrationen ei
 
 ## Dateien
 Frontend: wine-mail-form.js, wine-mail.css, wine-mail-actions.js, wine-mail-admin.js, weinpost.html, wein-kontakte.html, weinpost-datenschutz.html.
-Vercel-Proxy api/wine-mail.mjs; konkrete Rewrite in vercel.json. Backend-Quellen unter supabase/functions/wine-mail.
+Vercel-Proxy api/wine-mail.mjs; Fallback-Rewrite in vercel.json. Produktion: projektweite exakte Vercel-Route /weinkeller/wine-mail-api → https://ohyrmkopbjgevgzucila.supabase.co/functions/v1/wine-mail VOR der bestehenden allgemeinen Weinkeller-Route. Die Projektregeln haben Vorrang vor vercel.json. Konkrete Konfiguration unter deployment/wine-mail-project-route.json. Die sechs bestehenden Weiterleitungen wurden unverändert rückverglichen; die gemeinsame Weinkeller-Edge-Function wurde nicht geändert. Backend-Quellen unter supabase/functions/wine-mail.
 Gezielte Einbindungen in index.html, sommelier.html und sommelier.js. Vorhandene Suche, Filter, Größenauswahl, Rücknavigation, KI-Beratung und geschützter Social-Block bleiben erhalten.
 WINEFUNDAY_LINK_PREVIEW_V1 und WINEFUNDAY_CATALOG_UX_V1 schützen.
 
@@ -44,3 +44,15 @@ Datenbank: tests/wine-mail-db.sql führt Testkontakte in einer vollständig zur�
 Zusätzlich: Syntaxprüfung, negative öffentliche API-/Zugriffstests, RLS-/Grant-Rückvergleich und Supabase-Sicherheitsprüfung. Bestehende projektfremde Advisor-Meldungen nicht im Rahmen dieser Änderung umstellen.
 Bei SMTP-Störung keine Versandannahme behaupten; frontend zeigt konkrete Fehlermeldung. Bei uncertain/sending keine zweite Mail automatisch auslösen.
 Veröffentlichung erst mit Vercel-Commit-/Deployment-Abgleich und Live-Prüfung bestätigen. Produktionsbeleg wird nach erfolgreicher Live-Prüfung separat erstellt.
+
+
+## Produktionsbeleg 04.12.2026 · Europe/Berlin
+- Code-Release e9b9a0fe5b1992dad6c0deb2fc026f3b145490cd; Deployment dpl_GjqbfgW9rbTY6aBhwbPxzahUnNPH READY auf www.winefunday.de.
+- Supabase wine-mail Version 1 ACTIVE. readiness: storageReady=true, mailReady=true, operatorReady=true, available=true. SMTP verify authentifiziert nur; versendet keine E-Mail.
+- Projektweiter Routing-Fix: Version 1b46b332-11ea-4823-9e78-787c0d9ca572; Route 1c27a304-58e1-4e60-a09c-00f89c0825a1 vor aa84c319-b1f4-4a39-8a33-e57d6790158c. Alle sechs bestehenden Regeln bytegleich in den fachlichen Feldern.
+- Negativer Live-Zugriff /weinkeller/wine-mail-api: HTTP 401 login_required, Cache-Control no-store. Browser zeigt reguläre vorhandene Anmeldung. Positiver Live-Owner-Zugriff in dieser Sitzung nicht geprüft; Eigentümerprüfung und Rollenfälle automatisiert mit Fixtures getestet.
+- 24 Node-Prüfungen bestanden. DB-Test vollständig zurückgerollt; keine Testkontakte übrig, keine neuen wine_mail-Sicherheitsbefunde.
+- Live-Detailformular sichtbar, Newsletter-Checkbox unmarkiert, kein horizontaler Überlauf. Keine produktiven Wein-/Bild-/Preisänderungen.
+- Echtversand noch nicht durchgeführt: automatische Freigabeprüfung verlangt zusätzliche ausdrückliche Zustimmung für Empfänger und Testinhalt. Nicht über andere Ausführungswege umgehen. Kein Newsletter-Opt-in für den Eigentümer angelegt.
+
+- Live-Sommelier: drei Empfehlungen plus Zusatzempfehlung und E-Mail-Formular vollständig angezeigt; Newsletter unmarkiert, kein horizontaler Überlauf. Keine Adresse eingegeben und kein Versand ausgelöst.
