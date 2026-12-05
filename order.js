@@ -1,6 +1,9 @@
 // WINEFUNDAY_ORDER_V1 — permanent direct ordering on wine detail pages.
 (() => {
-  const wineId = new URLSearchParams(location.search).get("id");
+  // WINEFUNDAY_SOMMELIER_ORDER_SOURCE_V1 — carry only explicit recommendation navigation.
+  const params = new URLSearchParams(location.search);
+  const wineId = params.get("id");
+  const source = params.get("from") === "sommelier" ? "&from=sommelier" : "";
   if (!wineId) return;
 
   const style = document.createElement("style");
@@ -31,7 +34,7 @@
     inner.className = "winefunday-order-inner";
     button.className = "winefunday-order-button";
     button.textContent = "Jetzt direkt bestellen";
-    button.href = "https://winefunday-drucktest.dominik511618.chatgpt.site/bestellen?wein=" + encodeURIComponent(wineId);
+    button.href = "https://winefunday-drucktest.dominik511618.chatgpt.site/bestellen?wein=" + encodeURIComponent(wineId) + source;
     inner.append(button);
     dock.append(inner);
     document.body.appendChild(dock);

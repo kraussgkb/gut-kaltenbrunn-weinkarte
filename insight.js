@@ -12,7 +12,7 @@ base.onload=()=>{
 };
 document.head.appendChild(base);
 const order=document.createElement('script');
-order.src='order.js?v=20260922-live';
+order.src='order.js?v=20261205-sommelier-source';
 order.async=false;
 document.head.appendChild(order);
 })();
