@@ -66,7 +66,7 @@ function listHarness(saved) {
   const elements=new Map(),storage=new Map();
   if(saved)storage.set('wineListState',JSON.stringify(saved));
   const classList=()=>{const set=new Set();return {contains:x=>set.has(x),add:x=>set.add(x),remove:x=>set.delete(x),toggle(x,on){if(on===undefined)on=!set.has(x);if(on)set.add(x);else set.delete(x);return on;}};};
-  const element=()=>({value:'',innerHTML:'',textContent:'',hidden:false,style:{},dataset:{},children:[],classList:classList(),setAttribute(){},addEventListener(){},focus(){},replaceChildren(...v){this.children=v;},append(...v){this.children.push(...v);},querySelectorAll(){return[];},getBoundingClientRect(){return{top:0};}});
+  const element=()=>({value:'',innerHTML:'',textContent:'',hidden:false,style:{},dataset:{},children:[],classList:classList(),listeners:{},setAttribute(){},addEventListener(type,listener){this.listeners[type]=listener;},focus(){},replaceChildren(...v){this.children=v;},append(...v){this.children.push(...v);},querySelectorAll(){return[];},getBoundingClientRect(){return{top:0};}});
   const get=id=>{if(!elements.has(id))elements.set(id,element());return elements.get(id);};
   const document={getElementById:get,querySelectorAll(){return[];},addEventListener(){},createElement:element};
   const context={document,console,URL,URLSearchParams,Map,Set,WeakMap,Intl,performance:{getEntriesByType(){return[{type:'navigate'}];}},location:{search:saved?'?restore=1':'',href:'https://www.winefunday.de/index.html'},history:{replaceState(){}},sessionStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},addEventListener(){},requestAnimationFrame:fn=>fn(),scrollTo(){},scrollBy(){},scrollY:0,fetch:()=>new Promise(()=>{}),WinefundayWineSearch:search,WinefundayCatalogUX:{...ux,installToTop(){}},__rows:catalog};
@@ -314,4 +314,36 @@ test('return navigation restores compatible country-region filters and repairs i
   assert.equal(bad.get('region').value,'');
   assert.deepEqual(regionChoices(bad),expectedRegions('🇫🇷 Frankreich'));
   assertRendered(bad,catalog.filter(w=>search.countryLabel(w.country)==='🇫🇷 Frankreich'));
+});
+
+
+test('changing bottle size updates the chosen article once without refocusing the size picker', () => {
+  const h=listHarness(),bundle=ux.groupWines(catalog).find(b=>b.variants.some(w=>w.id==='CH801-1-NV'));
+  assert.ok(bundle&&bundle.variants.length>1);
+  const originalCreate=h.context.document.createElement;
+  let selectFocus=0,linkFocus=0,replacements=0,generatedHtml='';
+  const next={querySelector(selector){
+    if(selector==='select')return {focus(){selectFocus++;}};
+    if(selector==='.card-open')return {focus(){linkFocus++;}};
+    return null;
+  }};
+  h.context.document.createElement=tag=>{
+    if(tag!=='template')return originalCreate(tag);
+    return {get innerHTML(){return generatedHtml;},set innerHTML(value){generatedHtml=value;},content:{firstElementChild:next}};
+  };
+  const node={dataset:{wineGroup:bundle.key},replaceWith(value){assert.equal(value,next);replacements++;}};
+  const handler=h.get('grid').listeners.change;
+  assert.equal(typeof handler,'function');
+  for(const row of bundle.variants) {
+    const select={value:row.id,closest:selector=>selector==='[data-wine-group]'?node:null};
+    handler({target:{closest:selector=>selector==='[data-size-choice]'?select:null}});
+    assert.ok(generatedHtml.includes('index.html?id='+encodeURIComponent(row.id)),row.id+' detail link');
+    assert.ok(generatedHtml.includes('<option value="'+row.id+'" selected>'),row.id+' selected format');
+    assert.ok(generatedHtml.includes(row.price),row.id+' price');
+    const saved=JSON.parse(h.storage.get('wineListState'));
+    assert.equal(saved.selectedSizes[bundle.key],row.id);
+  }
+  assert.equal(replacements,bundle.variants.length);
+  assert.equal(selectFocus,0,'The native size picker must not be opened again by focus');
+  assert.equal(linkFocus,bundle.variants.length,'Keyboard focus stays at the updated wine card');
 });
