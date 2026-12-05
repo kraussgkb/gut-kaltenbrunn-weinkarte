@@ -20,3 +20,17 @@ Mit dem vorhandenen Node: node --test tests/catalog-ux.test.cjs
 Zusätzlich Syntaxprüfung aller Inline-Skripte und Browserprüfung der Liste, Größenwechsel, exakten Artikelsuche, Detailseite, Textaufklappung, Rebsortenlinks, Filter und Rücknavigation.
 Am 04.12.2026 lokal geprüft: 465 aktive Artikel mit Preis, vollständig erhalten in 422 Karten; 35 Gruppen mit mehreren Größen. Browserprüfung auf 320/390 px und Desktop; kein horizontaler Überlauf. Keine Bewertungsabgabe, Bestellung oder Veröffentlichung auf Instagram im Test.
 Die Veröffentlichung ist nach Prüfung des Git-Commits, Vercel-Deployments und des öffentlichen Ergebnisses zu bestätigen. wines.json, analytics.js, insight.js und Bilddateien sind nicht Bestandteil dieser Änderung.
+
+
+## Länderfilter und Suche · 05.12.2026
+Marker: WINEFUNDAY_WINE_SEARCH_V1. Eigentümerauftrag anhand der mobilen Weinkarte.
+- wine-search.js ist die gemeinsame, reine Suchlogik für die Entdeckeransicht und die klassische Weinkarte. In beiden HTML-Dateien vor dem jeweils aufrufenden Skript laden; bei Änderungen die Versionsparameter mitführen.
+- Länderwerte mit/ohne Flagge und bekannte Schreibvarianten erhalten denselben sichtbaren Filterwert mit Flagge. Italien, Österreich und Spanien erscheinen jeweils einmal. Vergleiche und wiederhergestellte alte Länderfilter verwenden dieselbe Normalisierung. Keine Quelldaten, Artikel, Preise oder Verfügbarkeiten ändern oder ausblenden.
+- Die öffentliche wines.json kommt über die bestehende Projektweiterleitung aus dem Weinmaster. Die statische Repository-Datei ist kein Ersatz für diesen Live-Datenstand. Weiterleitung und Datenquelle unverändert lassen.
+- Suche über Name, offiziellen Namen, Produzent, Jahrgang, Artikelnummer, Rebsorten, Land, Region, Ort und Kategorie. Alle Suchwörter müssen passen, unabhängig von Reihenfolge, Großschreibung, Akzenten, Umlaut-Umschrift und Apostrophen.
+- Gaia/Gaja ist ein Suchalias, keine Umbenennung. Genaue Treffer werden in Ergebnissen und Vorschlägen vor Alias-/Tippfehlertreffern angezeigt.
+- Ein Buchstabenfehler, fehlender Buchstabe oder benachbarter Buchstabendreher ist bei Wörtern ab fünf Buchstaben zulässig. Keine Fehlertoleranz für Jahre, Zahlen oder Artikelnummern; vollständige Artikelnummern finden ausschließlich den exakten Artikel.
+- Aktive Kategorie-, Länder-, Regionen-, Produzenten- und Rebsortenfilter gelten weiter. Rückwege, Sitzungsspeicher, Gruppierung von Flaschengrößen, Merkliste, Bilder und geschützte Social-/Analytics-Blöcke erhalten.
+- Prüfung: node --test tests/wine-search.test.cjs tests/catalog-ux.test.cjs. Der Suchtest verwendet die bestehende index.html-Logik in einer isolierten DOM-Testumgebung ohne Browser- oder Netzwerkzugriff. Zusätzlich gegen den öffentlichen Live-Katalog prüfen, da dieser aktueller als die statische Repository-Datei sein kann.
+
+Am 05.12.2026 geprüft: 16 Tests gegen den aktuellen Repository-Stand sowie acht Such-/Listen-Tests gegen den öffentlichen Live-Katalog mit 500 aktiven Artikeln. Sechs eindeutige Länder mit Flaggen; Gaia/Gaja findet alle 18 vorhandenen Gaja-Artikel einschließlich weiterer Jahrgänge und Formate. Originaldaten und Artikel-IDs vollständig erhalten. Keine Browserbedienung während der noch offenen manuellen Browserübernahme; die Prüfung erfolgte mit echter Listenlogik in der isolierten Testumgebung.

@@ -1,0 +1,134 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const search = require('../wine-search.js');
+const ux = require('../catalog-ux.js');
+const catalogPath = process.env.WINE_SEARCH_CATALOG || path.join(__dirname, '../wines.json');
+const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8')).filter(w => w.active === true && String(w.price || '').trim());
+const wine = extra => ({id:'WI508-1-24', name:'Gaia & Rey', producer:'Gaja', year:'2024', country:'Italien', grapes:'Chardonnay', region:'Piemont', ...extra});
+
+test('one flagged country option includes both source spellings without modifying records', () => {
+  for (const [label, raw] of [['🇮🇹 Italien','Italien'],['🇦🇹 Österreich','Österreich'],['🇪🇸 Spanien','Spanien']]) {
+    assert.equal(search.countryLabel(raw),label);
+    assert.equal(search.countryLabel(label),label);
+    assert.equal(search.countryLabel(' '+raw+' '),label);
+  }
+  assert.equal(search.countryLabel('Oesterreich'),'🇦🇹 Österreich');
+  assert.equal(search.countryLabel('🇦🇹 O\u0308sterreich'),'🇦🇹 Österreich');
+  assert.equal(search.countryLabel('🇵🇹 Portugal'),'🇵🇹 Portugal');
+  assert.equal(search.countryLabel(''), '');
+  const snapshot = JSON.stringify(catalog);
+  const labels = [...new Set(catalog.map(w => search.countryLabel(w.country)))];
+  assert.equal(labels.length,6);
+  assert.ok(labels.every(label => /^\p{Regional_Indicator}{2}\s/u.test(label)));
+  assert.equal(JSON.stringify(catalog),snapshot);
+});
+
+test('Gaia and Gaja find the full producer selection and exact Gaia matches rank first', () => {
+  const expected=catalog.filter(w=>/\bgaja\b/i.test(w.producer)).map(w=>w.id).sort();
+  assert.ok(expected.length>=16);
+  for (const query of ['Gaia','Gaja','GAIA']) {
+    assert.deepEqual(catalog.filter(w=>search.matches(w,query)).map(w=>w.id).sort(),expected);
+  }
+  const sorted=catalog.filter(w=>search.matches(w,'Gaia')).sort((a,b)=>search.score(a,'Gaia')-search.score(b,'Gaia'));
+  assert.ok(/^Gaia/i.test(sorted[0].name));
+  assert.ok(search.score(wine(),'Gaia') < search.score(wine({name:'Barbaresco'}),'Gaia'));
+  assert.deepEqual(catalog.filter(w=>search.matches(w,'Gaia Rey')).map(w=>w.id).sort(),
+    catalog.filter(w=>/\bGaia\b/i.test(w.name)&&/\bRey\b/i.test(w.name)).map(w=>w.id).sort());
+});
+
+test('search combines fields, ignores accents and punctuation, and accepts umlaut spelling', () => {
+  const white=wine({name:'Grüner Veltliner',producer:'Müller',grapes:'Grüner Veltliner',country:'🇦🇹 Österreich',region:'Wachau'});
+  for(const query of ['gruner muller','Gruener Mueller','Wachau Veltliner','Oesterreich','Österreich']) assert.ok(search.matches(white,query),query);
+  const tuscan=wine({producer:'Gaja – Ca’Marcanda',name:'Promis Toscana IGT'});
+  for(const query of ["Ca' Marcanda", 'Ca Marcanda', 'CaMarcanda', 'Toscana Gaja']) assert.ok(search.matches(tuscan,query),query);
+  assert.ok(search.matches(wine({officialName:'Langhe Chardonnay DOC'}),'Langhe DOC'));
+  assert.ok(search.matches(wine({name:'Sorì San Lorenzo'}),'Sori Lorenzo'));
+  assert.ok(!search.matches(tuscan,'Gaja Riesling'));
+});
+
+test('bounded spelling tolerance accepts one typo or transposition but keeps numbers and IDs exact', () => {
+  const w=wine({producer:'Laurent-Perrier',name:'Blanc de Blancs',grapes:'Chardonnay Sauvignon'});
+  for(const query of ['Perrir','Chardonay','Sauvginon']) assert.ok(search.matches(w,query),query);
+  assert.ok(!search.matches(w,'Charnonay'));
+  assert.ok(search.matches(w,'WI508-1-24'));
+  assert.ok(!search.matches(w,'WI508-2-24'));
+  assert.ok(search.matches(w,'2024'));
+  assert.ok(!search.matches(w,'2023'));
+  assert.ok(!search.matches(w,'2025'));
+  for(const query of ['constructor','toString','__proto__']) assert.doesNotThrow(()=>search.matches(w,query));
+});
+
+function listHarness(saved) {
+  const elements=new Map(),storage=new Map();
+  if(saved)storage.set('wineListState',JSON.stringify(saved));
+  const classList=()=>{const set=new Set();return {contains:x=>set.has(x),add:x=>set.add(x),remove:x=>set.delete(x),toggle(x,on){if(on===undefined)on=!set.has(x);if(on)set.add(x);else set.delete(x);return on;}};};
+  const element=()=>({value:'',innerHTML:'',textContent:'',hidden:false,style:{},dataset:{},children:[],classList:classList(),setAttribute(){},addEventListener(){},focus(){},replaceChildren(...v){this.children=v;},append(...v){this.children.push(...v);},querySelectorAll(){return[];},getBoundingClientRect(){return{top:0};}});
+  const get=id=>{if(!elements.has(id))elements.set(id,element());return elements.get(id);};
+  const document={getElementById:get,querySelectorAll(){return[];},addEventListener(){},createElement:element};
+  const context={document,console,URL,URLSearchParams,Map,Set,WeakMap,Intl,performance:{getEntriesByType(){return[{type:'navigate'}];}},location:{search:saved?'?restore=1':'',href:'https://www.winefunday.de/index.html'},history:{replaceState(){}},sessionStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},addEventListener(){},requestAnimationFrame:fn=>fn(),scrollTo(){},scrollBy(){},scrollY:0,fetch:()=>new Promise(()=>{}),WinefundayWineSearch:search,WinefundayCatalogUX:{...ux,installToTop(){}},__rows:catalog};
+  context.window=context;
+  vm.createContext(context);
+  const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
+  const script=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(m=>m[1]).find(s=>s.includes('let wines=[],catalog=[];'));
+  assert.ok(script);
+  vm.runInContext(script,context,{timeout:1000});
+  vm.runInContext('catalog=__rows;init()',context,{timeout:3000});
+  return {context,get,storage};
+}
+function assertRendered(h, rows) {
+  const groups=ux.groupWines(rows),count=groups.length+' '+(groups.length===1?'Wein':'Weine')+(rows.length!==groups.length?' · '+rows.length+' Flaschengrößen':'');
+  assert.equal(h.get('count').textContent,count);
+  for(const w of rows)assert.ok(h.get('grid').innerHTML.includes(w.id)||h.get('grid').innerHTML.includes(encodeURIComponent(w.id)),w.id);
+}
+
+test('actual list options and country-change handlers retain every live article', () => {
+  const h=listHarness();
+  const options=vm.runInContext('options("country")',h.context);
+  const labels=[...options.matchAll(/<option value="([^"]+)">/g)].map(m=>m[1]);
+  assert.equal(labels.length,6);
+  for(const label of ['🇮🇹 Italien','🇦🇹 Österreich','🇪🇸 Spanien']){
+    assert.equal(labels.filter(x=>x===label).length,1);
+    h.get('country').value=label;
+    h.get('country').onchange();
+    assertRendered(h,catalog.filter(w=>search.countryLabel(w.country)===label));
+  }
+  h.get('reset').onclick();
+  assertRendered(h,catalog);
+});
+
+test('actual input handler finds Gaja, exact IDs and preserves selected filters', () => {
+  const h=listHarness();
+  h.get('q').value='Gaia';
+  h.get('q').oninput();
+  assertRendered(h,catalog.filter(w=>search.matches(w,'Gaia')));
+  assert.ok(/Gaia/.test(h.get('searchSuggestions').innerHTML));
+  h.get('q').value='WI508-1-24';
+  h.get('q').oninput();
+  assertRendered(h,catalog.filter(w=>w.id==='WI508-1-24'));
+  h.get('country').value='🇫🇷 Frankreich';
+  h.get('country').onchange();
+  assertRendered(h,[]);
+  assert.equal(h.get('q').value,'WI508-1-24');
+});
+
+test('return navigation restores older unflagged country selections to the single flagged option', () => {
+  const h=listHarness({q:'Gaja',filters:{country:'Italien'},group:'',chosen:'',advancedOpen:true});
+  assert.equal(h.get('country').value,'🇮🇹 Italien');
+  assert.equal(h.get('q').value,'Gaja');
+  assertRendered(h,catalog.filter(w=>search.matches(w,'Gaja')&&search.countryLabel(w.country)==='🇮🇹 Italien'));
+  const saved=JSON.parse(h.storage.get('wineListState'));
+  assert.equal(saved.filters.country,'🇮🇹 Italien');
+});
+
+test('both wine views load the shared matcher before their search implementation', () => {
+  const index=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
+  const classic=fs.readFileSync(path.join(__dirname,'../klassische-weinkarte.html'),'utf8');
+  const classicJs=fs.readFileSync(path.join(__dirname,'../klassische-weinkarte.js'),'utf8');
+  assert.ok(index.indexOf('src="wine-search.js?') < index.indexOf('let wines=[],catalog=[];'));
+  assert.ok(classic.indexOf('src="wine-search.js?') < classic.indexOf('src="klassische-weinkarte.js?'));
+  assert.ok(classicJs.includes('WinefundayWineSearch.matches(w,query)'));
+  console.log(JSON.stringify({articles:catalog.length,countries:[...new Set(catalog.map(w=>search.countryLabel(w.country)))].length,gajaArticles:catalog.filter(w=>search.matches(w,'Gaia')).length}));
+});
