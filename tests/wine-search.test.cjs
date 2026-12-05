@@ -340,6 +340,7 @@ test('changing bottle size updates the chosen article once without refocusing th
     assert.ok(generatedHtml.includes('index.html?id='+encodeURIComponent(row.id)),row.id+' detail link');
     assert.ok(generatedHtml.includes('<option value="'+row.id+'" selected>'),row.id+' selected format');
     assert.ok(generatedHtml.includes(row.price),row.id+' price');
+    assert.ok(generatedHtml.includes('data-last-bottle="'+row.id+'"'),row.id+' stock badge uses selected article');
     const saved=JSON.parse(h.storage.get('wineListState'));
     assert.equal(saved.selectedSizes[bundle.key],row.id);
   }

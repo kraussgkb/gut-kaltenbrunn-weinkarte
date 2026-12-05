@@ -1,3 +1,5 @@
+function lastBottleBadge(w){return '<span data-last-bottle="'+esc(w.id)+'" class="last-bottle-badge" title="Voraussichtlich noch eine Flasche verfügbar." style="display:none;align-items:center;width:max-content;max-width:100%;box-sizing:border-box;gap:6px;margin:6px 6px 6px 0;padding:5px 10px;border:1px solid #b47725;border-radius:999px;background:#fff2d6;color:#754407;font:700 14px/1.35 Arial,sans-serif;white-space:normal">Letzte Flasche</span>';}
+/* WINEFUNDAY_LAST_BOTTLE_V1 */
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function chapters(items,wines){
  const available=new Map(wines.filter(w=>w.active===true&&String(w.price||'').trim()).map(w=>[w.id,w]));const used=new Set();const chapters=[];let chapter,section;
@@ -18,7 +20,7 @@ function chapters(items,wines){
 (async()=>{try{
  const [wres,mres]=await Promise.all([fetch('wines.json',{cache:'no-store'}),fetch('/weinkeller/api/classic',{cache:'no-store'})]);if(!wres.ok||!mres.ok)throw Error('Die Weinkarte ist momentan nicht erreichbar.');
  const wines=await wres.json(),structure=await mres.json();const list=chapters(structure.items,wines);const seen=new Set();
- const row=w=>{const anchor=seen.has(w.id)?'':` id="wein-${esc(w.id)}"`;seen.add(w.id);return `<a class="menu-row"${anchor} href="index.html?id=${encodeURIComponent(w.id)}&ansicht=klassisch" aria-label="${esc(w.name)}, ${esc(w.year)}, ${esc(w.size)}, Details ansehen"><span class="wine-meta">${esc([w.producer,w.town,String(w.size||'').replace(/^Fl\.\s*/, '')].filter(Boolean).join(', '))}<span class="wine-id">${esc(w.id)}</span></span><span class="wine-year">${esc(w.year)}</span><span class="wine-price">${esc(w.price)}</span></a>`};
+ const row=w=>{const anchor=seen.has(w.id)?'':` id="wein-${esc(w.id)}"`;seen.add(w.id);return `<a class="menu-row"${anchor} href="index.html?id=${encodeURIComponent(w.id)}&ansicht=klassisch" aria-label="${esc(w.name)}, ${esc(w.year)}, ${esc(w.size)}, Details ansehen"><span class="wine-meta">${esc([w.producer,w.town,String(w.size||'').replace(/^Fl\.\s*/, '')].filter(Boolean).join(', '))}<span class="wine-id">${esc(w.id)}</span>${lastBottleBadge(w)}</span><span class="wine-year">${esc(w.year)}</span><span class="wine-price">${esc(w.price)}</span></a>`};
  const render=(list)=>{seen.clear();document.getElementById('contents').innerHTML=list.map((c,i)=>`<a href="#kapitel-${i}">${esc(c.label)}</a>`).join('');
  document.getElementById('menu').innerHTML=list.map((c,i)=>`<section class="menu-chapter" id="kapitel-${i}"><h2>${esc(c.label)}</h2>${c.sections.filter(s=>s.blocks.length).map(s=>(s.label?`<h3>${esc(s.label)}</h3>`:'')+s.blocks.map(rows=>`<div class="menu-wine"><p class="wine-name">${esc(rows[0].name)}</p>${rows.map(row).join('')}</div>`).join('')).join('')}</section>`).join('');
  };render(list);
@@ -40,3 +42,13 @@ window.visualViewport?.addEventListener('resize',positionSearch);
 window.visualViewport?.addEventListener('scroll',positionSearch);
 searchToggle.onclick=()=>{const open=searchPanel.hidden;searchPanel.hidden=!open;searchToggle.setAttribute('aria-expanded',String(open));document.body.classList.toggle('menu-search-open',open);if(open){positionSearch();document.getElementById('menu-search-input').focus({preventScroll:true});}};
 searchPanel.addEventListener('keydown',e=>{if(e.key==='Escape'){searchPanel.hidden=true;searchToggle.setAttribute('aria-expanded','false');document.body.classList.remove('menu-search-open');searchToggle.focus({preventScroll:true});}});
+
+/* WINEFUNDAY_LAST_BOTTLE_V1 */
+
+// Only publishes a stock indication; never reads or changes inventory in the browser.
+(()=>{if(window.WineLastBottles)return;let articles=new Set(),busy=false,scheduled=false;window.WineLastBottles={};
+ const render=()=>{scheduled=false;document.querySelectorAll('[data-last-bottle]').forEach(el=>{el.style.display=articles.has(el.dataset.lastBottle)?'inline-flex':'none';});};
+ new MutationObserver(()=>{if(!scheduled){scheduled=true;queueMicrotask(render);}}).observe(document.documentElement,{childList:true,subtree:true});
+ async function refresh(){if(busy||document.hidden)return;busy=true;try{const r=await fetch('https://ohyrmkopbjgevgzucila.supabase.co/functions/v1/last-bottle',{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error('unavailable');const d=await r.json();if(!Array.isArray(d.articles)||!d.articles.every(id=>typeof id==='string'))throw Error('invalid');articles=new Set(d.articles);}catch{articles=new Set();}finally{busy=false;render();}}
+ refresh();setInterval(refresh,60000);addEventListener('focus',refresh);document.addEventListener('visibilitychange',refresh);
+})();
