@@ -243,3 +243,75 @@ test('actual suggestion selection uses the stored spelling and retains the chose
   assert.ok(h.get('grid').innerHTML.includes(row.id)||h.get('grid').innerHTML.includes(encodeURIComponent(row.id)));
   assert.equal(h.get('searchSuggestions').innerHTML,'');
 });
+
+
+function regionChoices(h) {
+  const decode=s=>s.replace(/&amp;|&quot;|&#39;|&lt;|&gt;/g,x=>({'&amp;':'&','&quot;':'"','&#39;':"'",'&lt;':'<','&gt;':'>'}[x]));
+  return [...h.get('region').innerHTML.matchAll(/<option value="([^"]*)">/g)].map(m=>decode(m[1]));
+}
+const normalizedRegion=w=>w.region==='Côtes de Provence'?'Provence':w.region;
+const expectedRegions=country=>['',...new Set(catalog.filter(w=>!country||search.countryLabel(w.country)===country).map(normalizedRegion).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de'));
+
+test('region choices follow every selected country, including mixed flagged source labels', () => {
+  const snapshot=JSON.stringify(catalog),h=listHarness();
+  assert.deepEqual(regionChoices(h),expectedRegions(''));
+  for(const country of new Set(catalog.map(w=>search.countryLabel(w.country)))) {
+    h.get('country').value=country;
+    h.get('country').onchange();
+    assert.deepEqual(regionChoices(h),expectedRegions(country),country);
+    assertRendered(h,catalog.filter(w=>search.countryLabel(w.country)===country));
+  }
+  assert.equal(JSON.stringify(catalog),snapshot);
+});
+
+test('changing country clears an incompatible region while retaining the search and other filters', () => {
+  const h=listHarness();
+  h.get('country').value='🇮🇹 Italien';
+  h.get('country').onchange();
+  h.get('region').value='Piemont';
+  h.get('region').onchange();
+  h.get('q').value='Gaja';
+  h.get('q').oninput();
+  h.get('producer').value='Gaja';
+  h.get('producer').onchange();
+  h.get('country').value='🇫🇷 Frankreich';
+  h.get('country').onchange();
+  assert.equal(h.get('region').value,'');
+  assert.equal(h.get('q').value,'Gaja');
+  assert.equal(h.get('producer').value,'Gaja');
+  assert.deepEqual(regionChoices(h),expectedRegions('🇫🇷 Frankreich'));
+  const saved=JSON.parse(h.storage.get('wineListState'));
+  assert.equal(saved.filters.region,'');
+  assert.equal(saved.filters.country,'🇫🇷 Frankreich');
+});
+
+test('removing the country filter expands regions and preserves the valid selected region', () => {
+  const h=listHarness();
+  h.get('country').value='🇮🇹 Italien';
+  h.get('country').onchange();
+  h.get('region').value='Piemont';
+  h.get('region').onchange();
+  const chip=h.get('active-filters').children.find(b=>b.textContent==='Land: 🇮🇹 Italien ×');
+  assert.ok(chip);
+  chip.onclick();
+  assert.equal(h.get('country').value,'');
+  assert.equal(h.get('region').value,'Piemont');
+  assert.deepEqual(regionChoices(h),expectedRegions(''));
+  assertRendered(h,catalog.filter(w=>normalizedRegion(w)==='Piemont'));
+  h.get('reset').onclick();
+  assert.equal(h.get('region').value,'');
+  assert.deepEqual(regionChoices(h),expectedRegions(''));
+  assertRendered(h,catalog);
+});
+
+test('return navigation restores compatible country-region filters and repairs incompatible saved pairs', () => {
+  const good=listHarness({q:'Gaja',filters:{country:'Italien',region:'Piemont'},group:'',chosen:'',advancedOpen:true});
+  assert.equal(good.get('country').value,'🇮🇹 Italien');
+  assert.equal(good.get('region').value,'Piemont');
+  assert.deepEqual(regionChoices(good),expectedRegions('🇮🇹 Italien'));
+  assertRendered(good,catalog.filter(w=>search.countryLabel(w.country)==='🇮🇹 Italien'&&normalizedRegion(w)==='Piemont'&&search.matches(w,'Gaja')));
+  const bad=listHarness({q:'',filters:{country:'Frankreich',region:'Piemont'},group:'',chosen:'',advancedOpen:true});
+  assert.equal(bad.get('region').value,'');
+  assert.deepEqual(regionChoices(bad),expectedRegions('🇫🇷 Frankreich'));
+  assertRendered(bad,catalog.filter(w=>search.countryLabel(w.country)==='🇫🇷 Frankreich'));
+});
