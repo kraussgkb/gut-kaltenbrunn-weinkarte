@@ -53,3 +53,70 @@ test('all active priced records stay reachable after grouping the real catalogue
  for(const g of groups)for(const w of g.variants)assert.strictEqual(ux.selectedWine(g,w.id),w);
  console.log(JSON.stringify({articles:rows.length,cards:groups.length,groups:groups.filter(g=>g.variants.length>1).length}));
 });
+
+
+function navigationHarness() {
+ const keys=['document','window','addEventListener','requestAnimationFrame','scrollTo','matchMedia'];
+ const saved=new Map(keys.map(k=>[k,Object.getOwnPropertyDescriptor(globalThis,k)]));
+ const listeners=new Map(),frames=[],calls=[];
+ const makeButton=()=>{const classes=new Set(),attributes=new Map();return {disabled:false,attributes,classList:{contains:c=>classes.has(c),toggle(c,on){if(on)classes.add(c);else classes.delete(c);}},setAttribute:(k,v)=>attributes.set(k,v)};};
+ const top=makeButton(),search=makeButton();
+ const input={value:'Riesling',scrollIntoView:o=>calls.push(['scrollInput',o]),focus:o=>calls.push(['focusInput',o])};
+ const state={scrollY:0,dialog:false,input:true,reduced:false};
+ const on=(name,fn)=>listeners.set(name,fn);
+ globalThis.document={querySelector:s=>s==='dialog[open]'&&state.dialog?{}:null,getElementById:id=>id==='q'&&state.input?input:null,addEventListener:on,elementsFromPoint(){throw Error('Ordinary card content must not hide navigation');}};
+ globalThis.window={get scrollY(){return state.scrollY;},visualViewport:{addEventListener:(name,fn)=>on('viewport:'+name,fn)}};
+ globalThis.addEventListener=on;
+ globalThis.requestAnimationFrame=fn=>frames.push(fn);
+ globalThis.scrollTo=o=>calls.push(['scrollTop',o]);
+ globalThis.matchMedia=()=>({matches:state.reduced});
+ const flush=()=>{while(frames.length)frames.shift()();};
+ const restore=()=>{for(const [k,d] of saved){if(d)Object.defineProperty(globalThis,k,d);else delete globalThis[k];}};
+ ux.installToTop(top,search);flush();
+ return {top,search,input,state,calls,flush,restore,fire:name=>{listeners.get(name)?.();flush();}};
+}
+test('quick navigation remains available over ordinary wine cards and hides at the top', () => {
+ const h=navigationHarness();
+ try {
+  assert.equal(h.top.disabled,true);assert.equal(h.search.disabled,true);
+  h.state.scrollY=900;h.fire('scroll');
+  for(const button of [h.top,h.search]) {
+   assert.equal(button.disabled,false);
+   assert.equal(button.classList.contains('visible'),true);
+   assert.equal(button.attributes.get('aria-hidden'),'false');
+  }
+  h.state.scrollY=0;h.fire('scroll');
+  assert.equal(h.top.disabled,true);assert.equal(h.search.disabled,true);
+  assert.equal(h.top.attributes.get('aria-hidden'),'true');
+ } finally {h.restore();}
+});
+test('search shortcut scrolls and focuses the existing field without changing its query', () => {
+ const h=navigationHarness();
+ try {
+  h.state.scrollY=900;h.fire('scroll');h.search.onclick();
+  assert.deepEqual(h.calls,[['scrollInput',{block:'center',behavior:'instant'}],['focusInput',{preventScroll:true}]]);
+  assert.equal(h.input.value,'Riesling');
+  h.state.input=false;h.fire('pageshow');
+  assert.equal(h.search.disabled,true);
+  assert.equal(h.top.disabled,false);
+  h.calls.length=0;h.search.onclick();
+  assert.deepEqual(h.calls,[]);
+ } finally {h.restore();}
+});
+test('quick navigation hides for an open dialog and returns after viewport refresh', () => {
+ const h=navigationHarness();
+ try {
+  h.state.scrollY=900;h.fire('scroll');
+  h.state.dialog=true;h.fire('resize');
+  assert.equal(h.top.disabled,true);assert.equal(h.search.disabled,true);
+  h.state.dialog=false;h.fire('viewport:resize');
+  assert.equal(h.top.disabled,false);assert.equal(h.search.disabled,false);
+ } finally {h.restore();}
+});
+test('top shortcut respects reduced motion', () => {
+ const h=navigationHarness();
+ try {
+  h.top.onclick();h.state.reduced=true;h.top.onclick();
+  assert.deepEqual(h.calls,[['scrollTop',{top:0,behavior:'smooth'}],['scrollTop',{top:0,behavior:'instant'}]]);
+ } finally {h.restore();}
+});

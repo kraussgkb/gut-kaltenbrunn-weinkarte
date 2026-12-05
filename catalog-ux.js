@@ -69,31 +69,36 @@
     if (boundary < 1) boundary = 320;
     return {preview: source.slice(0, boundary).trim(), rest: source.slice(boundary).trim()};
   }
-  function installToTop(button) {
+  // WINEFUNDAY_QUICK_NAV_V1 — stable shortcuts; card text must not hide navigation.
+  function installToTop(button, searchButton) {
     let scheduled = false;
+    function setVisible(control, visible) {
+      if (!control) return;
+      control.classList.toggle('visible', visible);
+      control.disabled = !visible;
+      control.setAttribute('aria-hidden', String(!visible));
+    }
     function update() {
       scheduled = false;
-      const focused = document.activeElement === button;
-      const r = button.getBoundingClientRect();
-      let blocked = !!document.querySelector('dialog[open]');
-      const controls = '.country-code,.quick,.producer-line,.taste-preview,.wine-card h2,.card-variants,select,button,a:not(.card-open),input,textarea';
-      for (const dx of [0.15, 0.5, 0.85]) for (const dy of [0.15, 0.5, 0.85]) {
-        const elements = document.elementsFromPoint(r.left + r.width * dx, r.top + r.height * dy);
-        if (elements.some(el => el !== button && !button.contains(el) && el.closest(controls))) blocked = true;
-      }
-      const visible = window.scrollY > 360 && (!blocked || focused);
-      button.classList.toggle('visible', visible);
-      button.disabled = !visible;
-      button.setAttribute('aria-hidden', String(!visible));
+      const visible = window.scrollY > 360 && !document.querySelector('dialog[open]');
+      setVisible(button, visible);
+      setVisible(searchButton, visible && !!document.getElementById('q'));
     }
     const schedule = () => {if (!scheduled) {scheduled = true; requestAnimationFrame(update);}};
     addEventListener('scroll', schedule, {passive: true});
     addEventListener('resize', schedule, {passive: true});
     addEventListener('pageshow', schedule);
     document.addEventListener('change', schedule);
-    button.addEventListener('blur', schedule);
     window.visualViewport?.addEventListener('resize', schedule);
+    window.visualViewport?.addEventListener('scroll', schedule);
     button.onclick = () => scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+    if (searchButton) searchButton.onclick = () => {
+      const input = document.getElementById('q');
+      if (!input) return;
+      // Focus within the original tap so mobile browsers can open the keyboard.
+      input.scrollIntoView({block: 'center', behavior: 'instant'});
+      input.focus({preventScroll: true});
+    };
     schedule();
   }
   return {volume, identity, groupWines, selectedWine, shortText, tastePreview, sensoryParts, storyParts, installToTop};
