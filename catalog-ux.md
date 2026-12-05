@@ -34,3 +34,18 @@ Marker: WINEFUNDAY_WINE_SEARCH_V1. Eigentümerauftrag anhand der mobilen Weinkar
 - Prüfung: node --test tests/wine-search.test.cjs tests/catalog-ux.test.cjs. Der Suchtest verwendet die bestehende index.html-Logik in einer isolierten DOM-Testumgebung ohne Browser- oder Netzwerkzugriff. Zusätzlich gegen den öffentlichen Live-Katalog prüfen, da dieser aktueller als die statische Repository-Datei sein kann.
 
 Am 05.12.2026 geprüft: 16 Tests gegen den aktuellen Repository-Stand sowie acht Such-/Listen-Tests gegen den öffentlichen Live-Katalog mit 500 aktiven Artikeln. Sechs eindeutige Länder mit Flaggen; Gaia/Gaja findet alle 18 vorhandenen Gaja-Artikel einschließlich weiterer Jahrgänge und Formate. Originaldaten und Artikel-IDs vollständig erhalten. Keine Browserbedienung während der noch offenen manuellen Browserübernahme; die Prüfung erfolgte mit echter Listenlogik in der isolierten Testumgebung.
+
+
+## Verbindliche Namensschreibweisen · 05.12.2026
+Gaja ist der Produzent. Gaia & Rey ist der offizielle Weinname; beide Schreibungen sind deshalb in unterschiedlichen Feldern korrekt. „Gaia“ als Eingabe für den Produzenten ist ausschließlich eine tolerierte Suchanfrage und keine zweite Produzentenschreibweise. Suchlogik darf weder Daten noch angezeigte Namen umbenennen. Herstellerbeleg: https://wilsondaniels.com/wine/gaja/gaia-rey-langhe-dop/; Weingut: https://www.gaja.com/.
+
+493 der 500 veröffentlichten Artikel enthalten bereits einen offiziellen Namen im Weinmaster (officialName oder official_name). Beide Feldformen werden durchsucht. Der gesamte Katalog wurde auf leere Namen/Produzenten, offensichtliche Zeichenfehler, Schreibvarianten und nahe Buchstabenabweichungen zum hinterlegten offiziellen Namen geprüft. Das ist keine unabhängige Hersteller- oder Etikettenbestätigung jedes einzelnen Datensatzes.
+
+Drei konkrete Korrekturen wurden über die bestehende, revisionsgesicherte cellar_save-Funktion einschließlich Änderungsverlauf gespeichert und in der öffentlichen wines.json zurückgelesen:
+- RÖ504-1-22: OP Eximium → Opus Eximium.
+- RÖ504-2-20: OP Eximium, Magnum → Opus Eximium, Magnum.
+- WI525-1-25: Gaja Ca' Marcanda → Gaja – Ca’Marcanda, entsprechend der bereits verwendeten Produzentenform des Promis.
+Quellen: https://www.gesellmann.at/en/shop/wines/opus-eximium und https://wilsondaniels.com/content/celebrating-30-years-of-camarcanda-and-our-italian-women-winemakers.
+Je ein bestehender Master-Änderungsauftrag ist angelegt; dessen Excel-/Copilot-Abschluss steht noch auf pending. Keine externe E-Mail versendet. Artikel-IDs und alle anderen Felder wurden zurückverglichen und sind unverändert.
+
+Offen: RF201-1-89, Chambertin-Clos de Bèze 1989. Der bisherige Eintrag „Domaine Clos de Bèze“ ist als Produzent nicht eindeutig belegt; Bild und Quellenbeleg fehlen. Den Eigentümer nach dem tatsächlichen Produzenten auf dem Etikett gefragt. Keinen Produzenten raten und die Zuordnung nicht aus anderen Jahrgängen oder Nachbarartikeln übernehmen.

@@ -132,3 +132,16 @@ test('both wine views load the shared matcher before their search implementation
   assert.ok(classicJs.includes('WinefundayWineSearch.matches(w,query)'));
   console.log(JSON.stringify({articles:catalog.length,countries:[...new Set(catalog.map(w=>search.countryLabel(w.country)))].length,gajaArticles:catalog.filter(w=>search.matches(w,'Gaia')).length}));
 });
+
+
+test('search tolerance never changes official producer or wine names', () => {
+  const snapshot=JSON.stringify(catalog);
+  for(const w of catalog)for(const query of ['Gaia','Gaja','Opus Eximium'])search.matches(w,query);
+  assert.equal(JSON.stringify(catalog),snapshot);
+  const original=wine({name:'Gaia & Rey Langhe DOP',producer:'Gaja'});
+  assert.ok(search.matches(original,'Gaia'));
+  assert.ok(search.matches(original,'Gaja'));
+  assert.equal(original.name,'Gaia & Rey Langhe DOP');
+  assert.equal(original.producer,'Gaja');
+  assert.ok(search.matches(wine({name:'Kurzname',official_name:'Offizieller Name des Weins'}),'offizieller'));
+});

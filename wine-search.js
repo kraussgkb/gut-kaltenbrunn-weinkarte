@@ -23,13 +23,13 @@
     const key = words(original.replace(/[\u{1F1E6}-\u{1F1FF}\uFE0F]/gu, '')).join(' ');
     return countries.get(key) || original;
   }
-  // Gaia is a common spelling of the producer Gaja and also occurs in Gaia & Rey.
-  // This is a search alias only; names, vintages and article identities are never rewritten.
+  // Gaja is the producer; Gaia & Rey is the official name of one of its wines.
+  // Accept a mistyped producer query without rewriting either displayed name.
   const aliases = new Map([['gaia', ['gaja']], ['gaja', ['gaia']]]);
   const documents = new WeakMap();
   function documentFor(wine) {
     if (documents.has(wine)) return documents.get(wine);
-    const values = ['name', 'officialName', 'producer', 'id', 'year', 'grapes', 'region', 'town', 'category'].map(key => wine[key]);
+    const values = ['name', 'officialName', 'official_name', 'producer', 'id', 'year', 'grapes', 'region', 'town', 'category'].map(key => wine[key]);
     values.push(countryLabel(wine.country));
     const tokens = [...new Set(values.flatMap(value => [...words(value), ...words(asciiUmlauts(value))]))];
     const compact = values.map(value => words(value).join('')).filter(Boolean);
