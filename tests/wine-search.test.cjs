@@ -49,10 +49,11 @@ test('search combines fields, ignores accents and punctuation, and accepts umlau
   assert.ok(!search.matches(tuscan,'Gaja Riesling'));
 });
 
-test('bounded spelling tolerance accepts one typo or transposition but keeps numbers and IDs exact', () => {
+test('spelling tolerance accepts short-name typos and two edits in long words; IDs and numbers stay exact', () => {
   const w=wine({producer:'Laurent-Perrier',name:'Blanc de Blancs',grapes:'Chardonnay Sauvignon'});
   for(const query of ['Perrir','Chardonay','Sauvginon']) assert.ok(search.matches(w,query),query);
-  assert.ok(!search.matches(w,'Charnonay'));
+  assert.ok(search.matches(w,'Charnonay'));
+  assert.ok(!search.matches(w,'Zxqcharny'));
   assert.ok(search.matches(w,'WI508-1-24'));
   assert.ok(!search.matches(w,'WI508-2-24'));
   assert.ok(search.matches(w,'2024'));
@@ -144,4 +145,101 @@ test('search tolerance never changes official producer or wine names', () => {
   assert.equal(original.name,'Gaia & Rey Langhe DOP');
   assert.equal(original.producer,'Gaja');
   assert.ok(search.matches(wine({name:'Kurzname',official_name:'Offizieller Name des Weins'}),'offizieller'));
+});
+
+
+test('typo tolerance applies to unrelated wine and producer names, not a special alias list', () => {
+  const cases = [
+    ['Krug', 'Kurg'], ['Sassicaia', 'Sassicaa'], ['Ornellaia', 'Ornelaia'],
+    ['Tignanello', 'Tignanelo'], ['Château Margaux', 'Chateu Margax'],
+    ['Laurent-Perrier', 'LaurentPerier'], ['Emrich-Schönleber', 'EmrichSchonlebr'],
+    ['Riesling', 'Reisling'], ['Gaja', 'Gaia'], ['Opus Eximium', 'Opus Eximum']
+  ];
+  for (const [correct, query] of cases) for (const field of ['name','producer']) {
+    const row=wine({name:'Other',producer:'Other',[field]:correct});
+    assert.ok(search.matches(row,query),field+': '+query);
+    assert.ok(search.matchInfo(row,query).approximate,field+': '+query);
+    assert.equal(row[field],correct);
+  }
+  assert.ok(!search.matches(wine({name:'Krug',producer:'Other'}),'Kg'));
+  const exact=wine({name:'Krug',producer:'Other'});
+  const similar=wine({name:'Kurg',producer:'Other'});
+  assert.equal(search.suggestions([similar,exact],'Krug')[0].wine,exact);
+  assert.ok(!search.matchInfo(exact,'Krug').approximate);
+});
+
+test('each catalogue wine and producer remains findable after common typing errors', () => {
+  const snapshot=JSON.stringify(catalog);
+  let checked=0;
+  for (const row of catalog) for (const field of ['name','producer']) {
+    const tokens=String(row[field]).toLowerCase().normalize('NFKD').replace(/\p{M}/gu,'').replace(/ß/gu,'ss').match(/\p{L}{4,35}/gu)||[];
+    const token=tokens.sort((a,b)=>b.length-a.length)[0];
+    assert.ok(token,row.id+' '+field+' needs a searchable word');
+    const middle=Math.floor(token.length/2),replacement=token[middle]==='z'?'x':'z';
+    const queries=[
+      token.slice(0,middle)+replacement+token.slice(middle+1),
+      token.slice(0,middle)+token.slice(middle+1),
+      token.slice(0,middle)+replacement+token.slice(middle)
+    ];
+    const swap=[...token].findIndex((c,i)=>i<token.length-1&&c!==token[i+1]);
+    if(swap>=0)queries.push(token.slice(0,swap)+token[swap+1]+token[swap]+token.slice(swap+2));
+    for (const query of queries)assert.ok(search.matches(row,query),row.id+' '+field+': '+query+' → '+token);
+    checked++;
+  }
+  assert.equal(checked,catalog.length*2);
+  assert.equal(JSON.stringify(catalog),snapshot);
+  console.log(JSON.stringify({articlesWithWineAndProducerTypoCoverage:catalog.length,checkedFields:checked}));
+});
+
+test('suggestions use stored names, deduplicate identical formats, and rank exact matches first', () => {
+  const rows=[
+    wine({id:'A1',name:'Sassicaia',producer:'Tenuta San Guido',year:'2022',size:'0,75 l'}),
+    wine({id:'A2',name:'Sassicaia',producer:'Tenuta San Guido',year:'2022',size:'1,5 l'}),
+    wine({id:'A3',name:'Sassicaa',producer:'Other',year:'2022'})
+  ];
+  const found=search.suggestions(rows,'Sassicaa');
+  assert.equal(found.length,2);
+  assert.equal(found[0].wine,rows[2]);
+  assert.equal(found[0].approximate,false);
+  assert.equal(found[1].wine.name,'Sassicaia');
+  assert.equal(found[1].approximate,true);
+  assert.ok(found.every(item=>rows.includes(item.wine)));
+  assert.equal(search.suggestions(rows,'zzzzzzzz').length,0);
+  assert.equal(search.suggestions(rows,'Sassicaa',1).length,1);
+});
+
+test('actual list shows corrected-name suggestions within active filters and clears stale options', () => {
+  const h=listHarness();
+  h.get('q').value='Sassicaa';
+  h.get('q').oninput();
+  assertRendered(h,catalog.filter(w=>search.matches(w,'Sassicaa')));
+  assert.ok(h.get('searchSuggestions').innerHTML.includes('Sassicaia'));
+  assert.ok(h.get('searchSuggestions').innerHTML.includes('Ähnlicher Treffer'));
+  assert.ok(h.get('searchMatchStatus').textContent.includes('Meinten Sie'));
+  h.get('country').value='🇫🇷 Frankreich';
+  h.get('country').onchange();
+  assert.equal(h.get('searchSuggestions').innerHTML,'');
+  h.get('q').oninput();
+  const expected=catalog.filter(w=>search.countryLabel(w.country)==='🇫🇷 Frankreich');
+  const suggestions=search.suggestions(expected,'Sassicaa');
+  for(const item of suggestions)assert.equal(search.countryLabel(item.wine.country),'🇫🇷 Frankreich');
+  assert.equal((h.get('searchSuggestions').innerHTML.match(/class="search-suggestion"/g)||[]).length,suggestions.length);
+  assertRendered(h,expected.filter(w=>search.matches(w,'Sassicaa')));
+  h.get('reset').onclick();
+  assertRendered(h,catalog);
+  assert.equal(h.get('searchMatchStatus').hidden,true);
+});
+
+test('actual suggestion selection uses the stored spelling and retains the chosen wine', () => {
+  const h=listHarness();
+  const row=catalog.find(w=>/Sassicaia/i.test(w.name));
+  assert.ok(row);
+  h.get('q').value='Sassicaa';
+  h.get('q').oninput();
+  const correct=[row.name,row.producer,row.year].filter(Boolean).join(' ');
+  h.get('searchSuggestions').onclick({target:{closest:()=>({dataset:{query:correct}})}});
+  assert.equal(h.get('q').value,correct);
+  assertRendered(h,catalog.filter(w=>search.matches(w,correct)));
+  assert.ok(h.get('grid').innerHTML.includes(row.id)||h.get('grid').innerHTML.includes(encodeURIComponent(row.id)));
+  assert.equal(h.get('searchSuggestions').innerHTML,'');
 });

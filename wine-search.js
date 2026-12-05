@@ -23,9 +23,6 @@
     const key = words(original.replace(/[\u{1F1E6}-\u{1F1FF}\uFE0F]/gu, '')).join(' ');
     return countries.get(key) || original;
   }
-  // Gaja is the producer; Gaia & Rey is the official name of one of its wines.
-  // Accept a mistyped producer query without rewriting either displayed name.
-  const aliases = new Map([['gaia', ['gaja']], ['gaja', ['gaia']]]);
   const documents = new WeakMap();
   function documentFor(wine) {
     if (documents.has(wine)) return documents.get(wine);
@@ -37,23 +34,23 @@
     documents.set(wine, doc);
     return doc;
   }
-  function oneEdit(a, b) {
-    if (Math.abs(a.length - b.length) > 1) return false;
-    if (a.length === b.length) {
-      const differences = [];
-      for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) differences.push(i);
-      if (differences.length <= 1) return true;
-      return differences.length === 2 && differences[1] === differences[0] + 1 &&
-        a[differences[0]] === b[differences[1]] && a[differences[1]] === b[differences[0]];
+  // Bounded Damerau-Levenshtein distance: insertion, deletion, substitution
+  // and an adjacent transposition. The same rules apply to every wine.
+  function editDistance(a, b, limit) {
+    if (Math.abs(a.length - b.length) > limit) return limit + 1;
+    let previousPrevious, previous = Array.from({length: b.length + 1}, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+      const current = [i];
+      for (let j = 1; j <= b.length; j++) {
+        current[j] = Math.min(previous[j] + 1, current[j - 1] + 1,
+          previous[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1])
+          current[j] = Math.min(current[j], previousPrevious[j - 2] + 1);
+      }
+      previousPrevious = previous;
+      previous = current;
     }
-    const shorter = a.length < b.length ? a : b, longer = a.length < b.length ? b : a;
-    let i = 0, j = 0, skipped = false;
-    while (i < shorter.length && j < longer.length) {
-      if (shorter[i] === longer[j]) {i++; j++;}
-      else if (skipped) return false;
-      else {skipped = true; j++;}
-    }
-    return true;
+    return previous[b.length];
   }
   let previousQuery = null, previousInfo;
   function queryInfo(query) {
@@ -62,29 +59,54 @@
     previousQuery = raw;
     previousInfo = {
       terms: words(raw),
+      results: new WeakMap(),
       // A complete article number always addresses exactly that article.
       article: /^[\p{L}]{1,4}\d{2,4}-\d+-[\d\p{L}]{2,4}$/iu.test(raw) ? fold(raw) : null
     };
     return previousInfo;
   }
-  function score(wine, query) {
+  function matchInfo(wine, query) {
     const info = queryInfo(query);
-    if (!info.terms.length) return 0;
+    if (info.results.has(wine)) return info.results.get(wine);
     const doc = documentFor(wine);
-    if (info.article) return info.article === doc.id ? 0 : Infinity;
-    let total = 0;
-    for (const term of info.terms) {
+    let total = 0, edits = 0;
+    if (info.article) total = info.article === doc.id ? 0 : Infinity;
+    else for (const term of info.terms) {
       if (doc.tokens.includes(term)) continue;
       if (doc.tokens.some(token => token.includes(term)) || doc.compact.some(value => value.includes(term))) {total += 1; continue;}
-      if ((aliases.get(term) || []).some(alias => doc.tokens.includes(alias))) {total += 2; continue;}
-      // One typo, missing letter or adjacent transposition in a full word.
-      // Short words, numbers, years and article fragments stay exact.
-      if (/^[\p{L}]{5,40}$/u.test(term) && doc.tokens.some(token =>
-        /^[\p{L}]{4,40}$/u.test(token) && oneEdit(term, token))) {total += 3; continue;}
-      return Infinity;
+      // Short names accept one edit; longer words (8+ letters) accept two.
+      // Never approximate numbers, vintages or article identifiers.
+      const limit = term.length >= 8 ? 2 : 1;
+      let distance = limit + 1;
+      if (/^[\p{L}]{3,40}$/u.test(term)) {
+        for (const token of [...doc.tokens, ...doc.compact]) {
+          if (!/^[\p{L}]{3,40}$/u.test(token) || Math.abs(term.length - token.length) > limit) continue;
+          distance = Math.min(distance, editDistance(term, token, limit));
+          if (distance === 1) break;
+        }
+      }
+      if (distance > limit) {total = Infinity; break;}
+      edits += distance;
+      total += distance * 100;
     }
-    return total;
+    const result = Object.freeze({score: total, approximate: Number.isFinite(total) && edits > 0});
+    info.results.set(wine, result);
+    return result;
   }
+  const score = (wine, query) => matchInfo(wine, query).score;
   const matches = (wine, query) => Number.isFinite(score(wine, query));
-  return {countryLabel, score, matches};
+  function suggestions(wines, query, limit = 8) {
+    const ranked = wines.map(wine => ({wine, ...matchInfo(wine, query)}))
+      .filter(item => Number.isFinite(item.score)).sort((a, b) => a.score - b.score);
+    const seen = new Set(), result = [];
+    for (const item of ranked) {
+      const key = [item.wine.name, item.wine.producer, item.wine.year].map(fold).join('|');
+      if (seen.has(key)) continue;
+      seen.add(key);
+      result.push(item);
+      if (result.length >= limit) break;
+    }
+    return result;
+  }
+  return {countryLabel, score, matches, matchInfo, suggestions};
 });
