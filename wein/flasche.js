@@ -58,6 +58,7 @@ function showLink(id, href) {
 function showBottle(restaurant, hofladen, title) {
   const slug = bottleCutouts.get(article);
   const candidates = [
+    restaurant && article === 'CH807-1-12' && '/Weinbilder/CH807-1-12.webp',
     slug && '/wein/flaschen/' + (slug.endsWith('.svg') ? slug : slug + '.webp'),
     restaurant && window.restaurantBottleCutout?.(restaurant),
     hofladen?.image && '/hofladen/flaschen/' + encodeURIComponent(article) +
