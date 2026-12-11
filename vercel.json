@@ -210,6 +210,18 @@
   ],
   "redirects": [
     {
+      "source": "/klassische-weinkarte.html",
+      "missing": [
+        {
+          "type": "query",
+          "key": "ansicht",
+          "value": "liste"
+        }
+      ],
+      "destination": "/weinkarte-2026-12-11.pdf",
+      "permanent": false
+    },
+    {
       "source": "/hofladen",
       "has": [
         {
