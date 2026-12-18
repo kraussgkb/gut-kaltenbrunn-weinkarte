@@ -1,5 +1,5 @@
 {
-  "report": "2026-12-04T17:30",
+  "report": "2026-12-11T17:30",
   "coverage": [
     "2026-12-01",
     "2027-02-28"
@@ -1028,22 +1028,22 @@
     {
       "start": "2026-12-10",
       "end": "2026-12-10",
-      "occasion": "Weihnachtsfeier",
-      "room": "DAB",
-      "time": "18:00-23:00",
-      "pax": 12,
-      "sourceDate": "10.12",
-      "id": "c3173d45cfe89233"
-    },
-    {
-      "start": "2026-12-10",
-      "end": "2026-12-10",
       "occasion": "Tagung",
       "room": "Wittelsbacher Stube",
       "time": "19:00-23:00",
       "pax": 25,
       "sourceDate": "10.12",
-      "id": "28c8ac7485d2b5a0"
+      "id": "a4bc594c1f68bbf7"
+    },
+    {
+      "start": "2026-12-10",
+      "end": "2026-12-10",
+      "occasion": "Weihnachtsfeier",
+      "room": "DAB",
+      "time": "19:00-23:00",
+      "pax": 12,
+      "sourceDate": "10.12",
+      "id": "54559eb0ff9f4ed4"
     },
     {
       "start": "2026-12-11",
@@ -1141,7 +1141,7 @@
       "occasion": "109 € Weihnachtsfeier",
       "room": "Eisstockbahn, Wittelsbacher Stube",
       "time": "16:30-23:00",
-      "pax": 50,
+      "pax": 37,
       "sourceDate": "16.12",
       "id": "3cfe86479ef6e8bf"
     },
@@ -1151,7 +1151,7 @@
       "occasion": "109 € Weihnachtsfeier",
       "room": "Eisstockbahn, Räucherhäusl",
       "time": "17:00-23:00",
-      "pax": 20,
+      "pax": 23,
       "sourceDate": "16.12",
       "id": "6c22fe6bab8cbfac"
     },
@@ -1160,10 +1160,10 @@
       "end": "2026-12-17",
       "occasion": "Räucherhäusl",
       "room": "Eisstockbahn, Räucherhäusl",
-      "time": "15:45-22:30",
+      "time": "15:45-23:00",
       "pax": 19,
       "sourceDate": "17.12",
-      "id": "0bd1c8d95e1841e4"
+      "id": "ea0db9df5f8fac45"
     },
     {
       "start": "2026-12-17",
@@ -1191,7 +1191,7 @@
       "occasion": "109 € Weihnachtsfeier",
       "room": "Eisstockbahn, Wittelsbacher Stube",
       "time": "18:00-23:30",
-      "pax": 40,
+      "pax": 39,
       "sourceDate": "17.12",
       "id": "50dffa161810f18e"
     },
@@ -1231,7 +1231,7 @@
       "occasion": "Räucherhäusl",
       "room": "Eisstockbahn, Räucherhäusl",
       "time": "17:00-24:00",
-      "pax": 30,
+      "pax": 31,
       "sourceDate": "19.12",
       "id": "45a549dbad1ab7bc"
     },
@@ -1239,11 +1239,11 @@
       "start": "2026-12-22",
       "end": "2026-12-22",
       "occasion": "Weihnachtsfeier",
-      "room": "Eisstockbahn, Salettl, Terrasse Salettl",
-      "time": "18:00-02:00",
-      "pax": 120,
+      "room": "Eisstockbahn, Festsaal, Räucherhäusl",
+      "time": "18:30-24:00",
+      "pax": 100,
       "sourceDate": "22.12",
-      "id": "935a6738526ffe8d"
+      "id": "26d73e8b63341754"
     },
     {
       "start": "2026-12-23",
@@ -1257,23 +1257,13 @@
     },
     {
       "start": "2026-12-25",
-      "end": "2026-12-27",
-      "occasion": "Antiquitätenmesse",
-      "room": "Rinderstall",
-      "time": "08:00-22:00",
-      "pax": 300,
-      "sourceDate": "25.-27.12",
-      "id": "b24825626a2ce9fc"
-    },
-    {
-      "start": "2026-12-25",
       "end": "2026-12-25",
       "occasion": "Eisstockbahn",
       "room": "Eisstockbahn",
       "time": "14:00-15:00",
       "pax": 6,
       "sourceDate": "25.12",
-      "id": "cf68918c77f1f3cd"
+      "id": "339213f8c8c55735"
     },
     {
       "start": "2026-12-25",
@@ -1283,7 +1273,7 @@
       "time": "15:00-17:00",
       "pax": 10,
       "sourceDate": "25.12",
-      "id": "8107bff1ad80fc0b"
+      "id": "bf7b9d01abdf0abd"
     },
     {
       "start": "2026-12-26",
@@ -1293,7 +1283,7 @@
       "time": "12:00-13:00",
       "pax": 10,
       "sourceDate": "26.12",
-      "id": "dc17f8edb954f818"
+      "id": "cf6dc540cf120b1b"
     },
     {
       "start": "2026-12-26",
@@ -1303,7 +1293,7 @@
       "time": "13:30-17:00",
       "pax": 12,
       "sourceDate": "26.12",
-      "id": "f78add42829cd313"
+      "id": "5805fad825b28148"
     },
     {
       "start": "2026-12-26",
@@ -1313,7 +1303,7 @@
       "time": "17:30-19:30",
       "pax": 20,
       "sourceDate": "26.12",
-      "id": "0fbb341db8fe46ec"
+      "id": "82c88a5f8da28e16"
     },
     {
       "start": "2026-12-26",
@@ -1323,7 +1313,7 @@
       "time": "18:00-03:00",
       "pax": 30,
       "sourceDate": "26.12",
-      "id": "0b58310278bd2ce1"
+      "id": "b8bbaea48fc2ea38"
     },
     {
       "start": "2026-12-27",
@@ -1333,7 +1323,7 @@
       "time": "14:00-22:00",
       "pax": 30,
       "sourceDate": "27.12",
-      "id": "a3afbf8e92254209"
+      "id": "3617e928fee1c2b8"
     },
     {
       "start": "2026-12-28",
@@ -1343,17 +1333,17 @@
       "time": "16:00-19:00",
       "pax": 40,
       "sourceDate": "28.12",
-      "id": "999ff3f37252b45f"
+      "id": "525c0b35b0725e6f"
     },
     {
       "start": "2026-12-29",
       "end": "2026-12-29",
       "occasion": "Geburtstag",
-      "room": "Räucherhäusl",
-      "time": "15:00-01:00",
+      "room": "Eisstockbahn, Räucherhäusl",
+      "time": "15:00-22:00",
       "pax": 25,
       "sourceDate": "29.12",
-      "id": "69512b88a03fbe23"
+      "id": "42faf7a7c8416116"
     },
     {
       "start": "2026-12-30",
@@ -1363,7 +1353,17 @@
       "time": "18:00-18:00",
       "pax": 25,
       "sourceDate": "30.12",
-      "id": "0b43fa21928de013"
+      "id": "7e80f0cd0ac04263"
+    },
+    {
+      "start": "2027-01-01",
+      "end": "2027-01-03",
+      "occasion": "Antiquitätenmesse",
+      "room": "Rinderstall",
+      "time": "08:00-22:00",
+      "pax": 300,
+      "sourceDate": "01.-03.01",
+      "id": "826f6209d1700ea3"
     },
     {
       "start": "2027-01-02",
@@ -1411,7 +1411,7 @@
       "occasion": "Eisstockbahn",
       "room": "Eisstockbahn, Restaurant",
       "time": "12:00-16:00",
-      "pax": 10,
+      "pax": 21,
       "sourceDate": "08.01",
       "id": "ed282d6dbecd1aa8"
     },
@@ -1449,11 +1449,21 @@
       "start": "2027-01-14",
       "end": "2027-01-14",
       "occasion": "Tagung",
-      "room": "Wittelsbacher Stube",
+      "room": "Festsaal",
       "time": "19:00-23:00",
       "pax": 25,
       "sourceDate": "14.01",
       "id": "13294ff4cf1e5ec6"
+    },
+    {
+      "start": "2027-01-14",
+      "end": "2027-01-14",
+      "occasion": "90. Geburtstag",
+      "room": "Wittelsbacher Stube",
+      "time": "19:00-23:00",
+      "pax": 10,
+      "sourceDate": "14.01",
+      "id": "7253d8a0a316ab39"
     },
     {
       "start": "2027-01-15",
@@ -1461,9 +1471,9 @@
       "occasion": "Hochzeit",
       "room": "Festsaal, Wittelsbacher Stube",
       "time": "13:00-01:00",
-      "pax": 55,
+      "pax": 56,
       "sourceDate": "15.01",
-      "id": "5dfed526a33870f9"
+      "id": "ab31b3ea1b9310bf"
     },
     {
       "start": "2027-01-16",
@@ -1473,17 +1483,17 @@
       "time": "07:00-15:00",
       "pax": 900,
       "sourceDate": "16.-17.01",
-      "id": "19c994affd8cbc10"
+      "id": "db98cc5f3b6d61f5"
     },
     {
       "start": "2027-01-16",
       "end": "2027-01-16",
       "occasion": "Taufe&Geburtstag",
       "room": "Wittelsbacher Stube",
-      "time": "12:00-19:00",
+      "time": "12:30-18:00",
       "pax": 35,
       "sourceDate": "16.01",
-      "id": "6c462564271a5874"
+      "id": "986c08fa8b04cc7c"
     },
     {
       "start": "2027-01-19",
@@ -1493,7 +1503,7 @@
       "time": "08:00-04:00",
       "pax": 300,
       "sourceDate": "19.-23.01",
-      "id": "b202d432910576d2"
+      "id": "01e0a3f978dcf61d"
     },
     {
       "start": "2027-01-19",
@@ -1503,7 +1513,7 @@
       "time": "08:00-18:00",
       "pax": 1,
       "sourceDate": "19.-23.01",
-      "id": "ea8f34a76d9ff297"
+      "id": "bf327b3dbe730d62"
     },
     {
       "start": "2027-01-21",
@@ -1513,7 +1523,7 @@
       "time": "19:00-23:00",
       "pax": 25,
       "sourceDate": "21.01",
-      "id": "3a49a526a3598756"
+      "id": "24c14f74a0183558"
     },
     {
       "start": "2027-01-23",
@@ -1523,7 +1533,7 @@
       "time": "10:00-17:00",
       "pax": 70,
       "sourceDate": "23.01",
-      "id": "4a4157d408e9b972"
+      "id": "62523554c52015b2"
     },
     {
       "start": "2027-01-27",
@@ -1533,7 +1543,7 @@
       "time": "09:00-03:00",
       "pax": 300,
       "sourceDate": "27.-30.01",
-      "id": "95b80ffe63c77d9a"
+      "id": "801488dc7284a857"
     },
     {
       "start": "2027-01-28",
@@ -1543,7 +1553,7 @@
       "time": "19:00-23:00",
       "pax": 25,
       "sourceDate": "28.01",
-      "id": "188b8d4e8093f299"
+      "id": "bb18765111856c9c"
     },
     {
       "start": "2027-01-29",
@@ -1553,7 +1563,7 @@
       "time": "12:30-23:00",
       "pax": 45,
       "sourceDate": "29.01",
-      "id": "7a440b83f48a4c6c"
+      "id": "e062aa4435e1a6e3"
     },
     {
       "start": "2027-01-29",
@@ -1563,7 +1573,7 @@
       "time": "18:00-23:00",
       "pax": 7,
       "sourceDate": "29.01",
-      "id": "64e5ab752643be39"
+      "id": "ca30620f80a9693d"
     },
     {
       "start": "2027-01-30",
@@ -1573,7 +1583,7 @@
       "time": "08:00-20:00",
       "pax": 180,
       "sourceDate": "30.-31.01",
-      "id": "859aa402cc5fc0a5"
+      "id": "47acadfc358591cc"
     },
     {
       "start": "2027-02-04",
@@ -1583,7 +1593,17 @@
       "time": "13:00-15:00",
       "pax": 25,
       "sourceDate": "04.02",
-      "id": "7f2a436d5f0ca749"
+      "id": "1fd57182f9646205"
+    },
+    {
+      "start": "2027-02-04",
+      "end": "2027-02-04",
+      "occasion": "Eisstockbahn",
+      "room": "Eisstockbahn, Restaurant",
+      "time": "16:30-22:00",
+      "pax": 11,
+      "sourceDate": "04.02",
+      "id": "944cb250d378a142"
     },
     {
       "start": "2027-02-06",
@@ -1593,7 +1613,7 @@
       "time": "12:00-18:00",
       "pax": 500,
       "sourceDate": "06.02",
-      "id": "fc29a00d6c4e6996"
+      "id": "8fd37d8cc5052f2b"
     },
     {
       "start": "2027-02-10",
@@ -1603,7 +1623,7 @@
       "time": "08:00-19:00",
       "pax": 1,
       "sourceDate": "10.-14.02",
-      "id": "f19189b67367e377"
+      "id": "e162232464a89be9"
     },
     {
       "start": "2027-02-10",
@@ -1613,7 +1633,7 @@
       "time": "10:00-18:00",
       "pax": 90,
       "sourceDate": "10.-14.02",
-      "id": "d26e69234887d904"
+      "id": "f48b16702c6ced44"
     },
     {
       "start": "2027-02-10",
@@ -1623,7 +1643,7 @@
       "time": "10:00-20:00",
       "pax": 90,
       "sourceDate": "10.-14.02",
-      "id": "42c442a5c8a62752"
+      "id": "964c50483ce65de2"
     },
     {
       "start": "2027-02-11",
@@ -1633,7 +1653,7 @@
       "time": "19:00-23:00",
       "pax": 25,
       "sourceDate": "11.02",
-      "id": "613c2e00bd0b3f80"
+      "id": "ee4be399d881d4fe"
     },
     {
       "start": "2027-02-12",
@@ -1643,7 +1663,7 @@
       "time": "12:00-18:00",
       "pax": 25,
       "sourceDate": "12.02",
-      "id": "21c577f15a2495f9"
+      "id": "5b3707f6d64e39d5"
     },
     {
       "start": "2027-02-18",
@@ -1653,7 +1673,7 @@
       "time": "19:00-23:00",
       "pax": 25,
       "sourceDate": "18.02",
-      "id": "3640dd9627611401"
+      "id": "fb254910563518ff"
     },
     {
       "start": "2027-02-20",
@@ -1663,7 +1683,7 @@
       "time": "12:00-22:00",
       "pax": 50,
       "sourceDate": "20.02",
-      "id": "005753138b0bf3d7"
+      "id": "b4387a5fc1838790"
     },
     {
       "start": "2027-02-25",
@@ -1673,9 +1693,9 @@
       "time": "19:00-23:00",
       "pax": 25,
       "sourceDate": "25.02",
-      "id": "f9408083648d019c"
+      "id": "98ba145a4e1ef5d8"
     }
   ],
-  "source": "Forecast KW50.pdf",
+  "source": "Forecast KW51.pdf",
   "schema": 2
 }
