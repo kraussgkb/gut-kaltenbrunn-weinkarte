@@ -1,5 +1,5 @@
 {
-  "report": "2026-12-11T17:30",
+  "report": "2026-12-18T17:30",
   "coverage": [
     "2026-12-01",
     "2027-02-28"
@@ -1231,7 +1231,7 @@
       "occasion": "Räucherhäusl",
       "room": "Eisstockbahn, Räucherhäusl",
       "time": "17:00-24:00",
-      "pax": 31,
+      "pax": 30,
       "sourceDate": "19.12",
       "id": "45a549dbad1ab7bc"
     },
@@ -1241,19 +1241,29 @@
       "occasion": "Weihnachtsfeier",
       "room": "Eisstockbahn, Festsaal, Räucherhäusl",
       "time": "18:30-24:00",
-      "pax": 100,
+      "pax": 90,
       "sourceDate": "22.12",
       "id": "26d73e8b63341754"
     },
     {
       "start": "2026-12-23",
       "end": "2026-12-23",
+      "occasion": "Eisstockbahn",
+      "room": "Eisstockbahn",
+      "time": "18:00-19:00",
+      "pax": 7,
+      "sourceDate": "23.12",
+      "id": "1bd67d8b9f9a05eb"
+    },
+    {
+      "start": "2026-12-23",
+      "end": "2026-12-23",
       "occasion": "Party",
       "room": "Rinderstall",
-      "time": "19:00-02:00",
-      "pax": 600,
+      "time": "20:00-02:00",
+      "pax": 400,
       "sourceDate": "23.12",
-      "id": "fdc7b0b3ac3a618f"
+      "id": "b5f11e527f67aabb"
     },
     {
       "start": "2026-12-25",
@@ -1263,7 +1273,7 @@
       "time": "14:00-15:00",
       "pax": 6,
       "sourceDate": "25.12",
-      "id": "339213f8c8c55735"
+      "id": "cf68918c77f1f3cd"
     },
     {
       "start": "2026-12-25",
@@ -1273,7 +1283,7 @@
       "time": "15:00-17:00",
       "pax": 10,
       "sourceDate": "25.12",
-      "id": "bf7b9d01abdf0abd"
+      "id": "8107bff1ad80fc0b"
     },
     {
       "start": "2026-12-26",
@@ -1283,7 +1293,7 @@
       "time": "12:00-13:00",
       "pax": 10,
       "sourceDate": "26.12",
-      "id": "cf6dc540cf120b1b"
+      "id": "dc17f8edb954f818"
     },
     {
       "start": "2026-12-26",
@@ -1293,17 +1303,7 @@
       "time": "13:30-17:00",
       "pax": 12,
       "sourceDate": "26.12",
-      "id": "5805fad825b28148"
-    },
-    {
-      "start": "2026-12-26",
-      "end": "2026-12-26",
-      "occasion": "Familienfeier",
-      "room": "Restaurant",
-      "time": "17:30-19:30",
-      "pax": 20,
-      "sourceDate": "26.12",
-      "id": "82c88a5f8da28e16"
+      "id": "f78add42829cd313"
     },
     {
       "start": "2026-12-26",
@@ -1319,21 +1319,21 @@
       "start": "2026-12-27",
       "end": "2026-12-27",
       "occasion": "Räucherhäusl",
-      "room": "Räucherhäusl",
-      "time": "14:00-22:00",
+      "room": "Eisstockbahn, Räucherhäusl",
+      "time": "16:45-24:00",
       "pax": 30,
       "sourceDate": "27.12",
-      "id": "3617e928fee1c2b8"
+      "id": "12b35c8e692d2a3c"
     },
     {
       "start": "2026-12-28",
       "end": "2026-12-28",
       "occasion": "Eisstockbahn",
       "room": "Eisstockbahn",
-      "time": "16:00-19:00",
+      "time": "15:30-19:00",
       "pax": 40,
       "sourceDate": "28.12",
-      "id": "525c0b35b0725e6f"
+      "id": "93ce8ba02b0a6a8e"
     },
     {
       "start": "2026-12-29",
@@ -1341,9 +1341,19 @@
       "occasion": "Geburtstag",
       "room": "Eisstockbahn, Räucherhäusl",
       "time": "15:00-22:00",
-      "pax": 25,
+      "pax": 26,
       "sourceDate": "29.12",
       "id": "42faf7a7c8416116"
+    },
+    {
+      "start": "2026-12-29",
+      "end": "2026-12-29",
+      "occasion": "Eisstockbahn",
+      "room": "Eisstockbahn",
+      "time": "18:30-19:30",
+      "pax": 18,
+      "sourceDate": "29.12",
+      "id": "7c8c03b8a300dd4a"
     },
     {
       "start": "2026-12-30",
@@ -1353,7 +1363,7 @@
       "time": "18:00-18:00",
       "pax": 25,
       "sourceDate": "30.12",
-      "id": "7e80f0cd0ac04263"
+      "id": "0b43fa21928de013"
     },
     {
       "start": "2027-01-01",
@@ -1363,7 +1373,7 @@
       "time": "08:00-22:00",
       "pax": 300,
       "sourceDate": "01.-03.01",
-      "id": "826f6209d1700ea3"
+      "id": "71646b95d1e2e6d5"
     },
     {
       "start": "2027-01-02",
@@ -1373,7 +1383,7 @@
       "time": "15:30-23:30",
       "pax": 6,
       "sourceDate": "02.01",
-      "id": "492d7a5ced57b900"
+      "id": "0b9f55810106270d"
     },
     {
       "start": "2027-01-03",
@@ -1383,7 +1393,7 @@
       "time": "17:30-23:00",
       "pax": 12,
       "sourceDate": "03.01",
-      "id": "faa8de85b28bae2c"
+      "id": "81b4c9a8d9502a88"
     },
     {
       "start": "2027-01-05",
@@ -1393,7 +1403,7 @@
       "time": "16:00-18:00",
       "pax": 6,
       "sourceDate": "05.01",
-      "id": "b3b4229673458f47"
+      "id": "3c59291e620737ff"
     },
     {
       "start": "2027-01-07",
@@ -1403,7 +1413,7 @@
       "time": "13:00-15:00",
       "pax": 25,
       "sourceDate": "07.01",
-      "id": "6cbe4b6aaba6c7fd"
+      "id": "3c748c83c83c6765"
     },
     {
       "start": "2027-01-08",
@@ -1411,9 +1421,9 @@
       "occasion": "Eisstockbahn",
       "room": "Eisstockbahn, Restaurant",
       "time": "12:00-16:00",
-      "pax": 21,
+      "pax": 22,
       "sourceDate": "08.01",
-      "id": "ed282d6dbecd1aa8"
+      "id": "58dd9c6794a3318a"
     },
     {
       "start": "2027-01-09",
@@ -1423,7 +1433,7 @@
       "time": "13:00-14:30",
       "pax": 20,
       "sourceDate": "09.01",
-      "id": "a2f4ef518a33370d"
+      "id": "67020ccba8252447"
     },
     {
       "start": "2027-01-11",
@@ -1433,7 +1443,7 @@
       "time": "18:00-22:00",
       "pax": 30,
       "sourceDate": "11.01",
-      "id": "6492688af5203163"
+      "id": "a1bf6d20b5dbf55c"
     },
     {
       "start": "2027-01-13",
@@ -1443,7 +1453,7 @@
       "time": "13:00-15:00",
       "pax": 9,
       "sourceDate": "13.01",
-      "id": "0501aff75a37b723"
+      "id": "1d40670080b43dfe"
     },
     {
       "start": "2027-01-14",
@@ -1453,7 +1463,7 @@
       "time": "19:00-23:00",
       "pax": 25,
       "sourceDate": "14.01",
-      "id": "13294ff4cf1e5ec6"
+      "id": "e078042607a5fa7f"
     },
     {
       "start": "2027-01-14",
@@ -1463,7 +1473,7 @@
       "time": "19:00-23:00",
       "pax": 10,
       "sourceDate": "14.01",
-      "id": "7253d8a0a316ab39"
+      "id": "201529ce1bd1abb5"
     },
     {
       "start": "2027-01-15",
@@ -1473,7 +1483,7 @@
       "time": "13:00-01:00",
       "pax": 56,
       "sourceDate": "15.01",
-      "id": "ab31b3ea1b9310bf"
+      "id": "6623aa3ecadb0fe9"
     },
     {
       "start": "2027-01-16",
@@ -1483,7 +1493,7 @@
       "time": "07:00-15:00",
       "pax": 900,
       "sourceDate": "16.-17.01",
-      "id": "db98cc5f3b6d61f5"
+      "id": "14661aea590a9eec"
     },
     {
       "start": "2027-01-16",
@@ -1493,7 +1503,7 @@
       "time": "12:30-18:00",
       "pax": 35,
       "sourceDate": "16.01",
-      "id": "986c08fa8b04cc7c"
+      "id": "4b69d60c5357616a"
     },
     {
       "start": "2027-01-19",
@@ -1503,7 +1513,7 @@
       "time": "08:00-04:00",
       "pax": 300,
       "sourceDate": "19.-23.01",
-      "id": "01e0a3f978dcf61d"
+      "id": "534b34a25cae88cd"
     },
     {
       "start": "2027-01-19",
@@ -1513,7 +1523,7 @@
       "time": "08:00-18:00",
       "pax": 1,
       "sourceDate": "19.-23.01",
-      "id": "bf327b3dbe730d62"
+      "id": "abf078b556c3536f"
     },
     {
       "start": "2027-01-21",
@@ -1523,7 +1533,7 @@
       "time": "19:00-23:00",
       "pax": 25,
       "sourceDate": "21.01",
-      "id": "24c14f74a0183558"
+      "id": "2883137e67f3736b"
     },
     {
       "start": "2027-01-23",
@@ -1533,7 +1543,7 @@
       "time": "10:00-17:00",
       "pax": 70,
       "sourceDate": "23.01",
-      "id": "62523554c52015b2"
+      "id": "fff9eb8abcfc48aa"
     },
     {
       "start": "2027-01-27",
@@ -1543,7 +1553,7 @@
       "time": "09:00-03:00",
       "pax": 300,
       "sourceDate": "27.-30.01",
-      "id": "801488dc7284a857"
+      "id": "095888c3a08b375d"
     },
     {
       "start": "2027-01-28",
@@ -1553,7 +1563,7 @@
       "time": "19:00-23:00",
       "pax": 25,
       "sourceDate": "28.01",
-      "id": "bb18765111856c9c"
+      "id": "182330ba664fcdc6"
     },
     {
       "start": "2027-01-29",
@@ -1563,7 +1573,7 @@
       "time": "12:30-23:00",
       "pax": 45,
       "sourceDate": "29.01",
-      "id": "e062aa4435e1a6e3"
+      "id": "e04c8c06d2c0f6f3"
     },
     {
       "start": "2027-01-29",
@@ -1573,7 +1583,7 @@
       "time": "18:00-23:00",
       "pax": 7,
       "sourceDate": "29.01",
-      "id": "ca30620f80a9693d"
+      "id": "0e4d718c64ba459a"
     },
     {
       "start": "2027-01-30",
@@ -1583,7 +1593,7 @@
       "time": "08:00-20:00",
       "pax": 180,
       "sourceDate": "30.-31.01",
-      "id": "47acadfc358591cc"
+      "id": "e831071eb6768a41"
     },
     {
       "start": "2027-02-04",
@@ -1593,7 +1603,7 @@
       "time": "13:00-15:00",
       "pax": 25,
       "sourceDate": "04.02",
-      "id": "1fd57182f9646205"
+      "id": "820e16e0d9b18c9a"
     },
     {
       "start": "2027-02-04",
@@ -1603,7 +1613,7 @@
       "time": "16:30-22:00",
       "pax": 11,
       "sourceDate": "04.02",
-      "id": "944cb250d378a142"
+      "id": "d5fdb8401a24cfbd"
     },
     {
       "start": "2027-02-06",
@@ -1613,7 +1623,7 @@
       "time": "12:00-18:00",
       "pax": 500,
       "sourceDate": "06.02",
-      "id": "8fd37d8cc5052f2b"
+      "id": "5ea0442938b342b2"
     },
     {
       "start": "2027-02-10",
@@ -1623,7 +1633,7 @@
       "time": "08:00-19:00",
       "pax": 1,
       "sourceDate": "10.-14.02",
-      "id": "e162232464a89be9"
+      "id": "8dbba60f239f67fb"
     },
     {
       "start": "2027-02-10",
@@ -1633,7 +1643,7 @@
       "time": "10:00-18:00",
       "pax": 90,
       "sourceDate": "10.-14.02",
-      "id": "f48b16702c6ced44"
+      "id": "b6177458a8227447"
     },
     {
       "start": "2027-02-10",
@@ -1643,7 +1653,7 @@
       "time": "10:00-20:00",
       "pax": 90,
       "sourceDate": "10.-14.02",
-      "id": "964c50483ce65de2"
+      "id": "17898dadc349ee12"
     },
     {
       "start": "2027-02-11",
@@ -1653,7 +1663,7 @@
       "time": "19:00-23:00",
       "pax": 25,
       "sourceDate": "11.02",
-      "id": "ee4be399d881d4fe"
+      "id": "fc9a77a9b8b87f61"
     },
     {
       "start": "2027-02-12",
@@ -1663,7 +1673,7 @@
       "time": "12:00-18:00",
       "pax": 25,
       "sourceDate": "12.02",
-      "id": "5b3707f6d64e39d5"
+      "id": "11bc0931733f7a2d"
     },
     {
       "start": "2027-02-18",
@@ -1673,7 +1683,7 @@
       "time": "19:00-23:00",
       "pax": 25,
       "sourceDate": "18.02",
-      "id": "fb254910563518ff"
+      "id": "91e5bdded094caef"
     },
     {
       "start": "2027-02-20",
@@ -1683,7 +1693,7 @@
       "time": "12:00-22:00",
       "pax": 50,
       "sourceDate": "20.02",
-      "id": "b4387a5fc1838790"
+      "id": "137e9324fc1db500"
     },
     {
       "start": "2027-02-25",
@@ -1693,9 +1703,9 @@
       "time": "19:00-23:00",
       "pax": 25,
       "sourceDate": "25.02",
-      "id": "98ba145a4e1ef5d8"
+      "id": "7b26000122d1a521"
     }
   ],
-  "source": "Forecast KW51.pdf",
+  "source": "Forecast KW52.pdf",
   "schema": 2
 }
