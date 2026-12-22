@@ -3,18 +3,6 @@
     {
       "department": "Service",
       "year": 2026,
-      "week": 51,
-      "url": "/dienstplaene/service-2026-kw51-ea8696cf26612cc7.pdf"
-    },
-    {
-      "department": "Stewarding",
-      "year": 2026,
-      "week": 51,
-      "url": "/dienstplaene/stewarding-2026-kw51-802abea0a110ac1b.pdf"
-    },
-    {
-      "department": "Service",
-      "year": 2026,
       "week": 52,
       "url": "/dienstplaene/service-2026-kw52-f9ab57f10adeecf4.pdf"
     },
@@ -23,6 +11,18 @@
       "year": 2026,
       "week": 52,
       "url": "/dienstplaene/stewarding-2026-kw52-8c7b201579afb1db.pdf"
+    },
+    {
+      "department": "Service",
+      "year": 2026,
+      "week": 53,
+      "url": "/dienstplaene/service-2026-kw53-39b7a77dbc060851.pdf"
+    },
+    {
+      "department": "Stewarding",
+      "year": 2026,
+      "week": 53,
+      "url": "/dienstplaene/stewarding-2026-kw53-b57f16d7d98466d5.pdf"
     }
   ]
 }
